@@ -87,7 +87,7 @@ html.menu-open{overflow:hidden}
 }
 
 /* hero */
-.hero{position:relative;height:100svh;min-height:600px;overflow:hidden;background:radial-gradient(ellipse 75% 48% at 82% 16%,rgba(255,91,46,.11),transparent 62%),radial-gradient(ellipse 68% 52% at 14% 86%,rgba(58,31,255,.1),transparent 60%),var(--paper)}
+.hero{position:relative;height:100svh;min-height:600px;overflow:hidden;background:var(--paper)}
 .hero__ink{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
 .hero.is-ink .hero__word{color:transparent}
 .build{position:absolute;inset:0;z-index:2;pointer-events:none}
@@ -405,7 +405,7 @@ html.menu-open{overflow:hidden}
 .deck__card.is-dragging{cursor:grabbing}
 .deck__card--paper{--edge:rgba(18,18,18,.1);--muted:#55524b;--stroke:rgba(18,18,18,.09);--dot:var(--brand);background:#ffffff;color:var(--ink)}
 .deck__card--ink{--edge:rgba(243,240,231,.1);--muted:#b9b5aa;--stroke:rgba(243,240,231,.11);--dot:var(--hot);background:#121212;color:var(--paper)}
-.deck__card--stone{--edge:rgba(243,240,231,.14);--muted:rgba(243,240,231,.85);--stroke:rgba(243,240,231,.16);--dot:var(--hot);background:linear-gradient(145deg,#2b2b2a 0%,#1c1c1c 100%);color:#f3f0e7}
+.deck__card--stone{--edge:rgba(243,240,231,.14);--muted:rgba(243,240,231,.85);--stroke:rgba(243,240,231,.16);--dot:var(--hot);background:#2b2b2a;color:#f3f0e7}
 .deck__card--brand{--edge:rgba(255,255,255,.14);--muted:rgba(255,255,255,.8);--stroke:rgba(255,255,255,.16);--dot:var(--hot);background:var(--brand);color:#ffffff}
 .deck__card--ivory{--edge:rgba(18,18,18,.11);--muted:#55524b;--stroke:rgba(18,18,18,.09);--dot:var(--hot);background:#e9e6dc;color:var(--ink)}
 .deck__ghost{position:absolute;top:-.1em;right:-.04em;z-index:0;font-family:var(--display);font-weight:800;font-size:clamp(190px,22vw,300px);line-height:.8;letter-spacing:-.08em;color:transparent;-webkit-text-stroke:1.5px var(--stroke);pointer-events:none;user-select:none}
@@ -451,7 +451,7 @@ html.menu-open{overflow:hidden}
 .tools__field{position:relative;height:min(68svh,580px);margin-top:40px;overflow:hidden}
 .tool{position:absolute;left:0;top:0;padding:.25em .7em;border-radius:99px;font-weight:700;font-size:clamp(18px,2.35vw,40px);letter-spacing:-.03em;white-space:nowrap;will-change:transform;-webkit-user-select:none;user-select:none}
 .tool--brand{background:var(--brand);color:#fff}
-.tool--hot{background:linear-gradient(135deg,#ffa385 0%,#ff5b2e 58%,#ffe1d6 100%);color:#121212}
+.tool--hot{background:var(--hot);color:#121212}
 .tool--outline{background:var(--moss);color:#f3f0e7;border:0}
 .tool--plain{font-weight:300}
 @media (max-width:760px),(orientation:portrait) and (max-width:1100px){
@@ -693,7 +693,7 @@ html.menu-open .ghosts{opacity:0}
 
 /* dark mode overrides */
 [data-theme="dark"] main{border-bottom:1px solid rgba(243,240,231,.07);box-shadow:0 30px 70px #08121ecc}
-[data-theme="dark"] .hero{background:radial-gradient(ellipse 75% 48% at 82% 16%,rgba(255,91,46,.14),transparent 62%),radial-gradient(ellipse 68% 52% at 14% 86%,rgba(58,31,255,.18),transparent 60%),var(--paper)}
+[data-theme="dark"] .hero{background:var(--paper)}
 [data-theme="dark"] .build__box i{background:var(--paper);border-color:var(--brand-text)}
 [data-theme="dark"] .build__palette{background:#2a2a2a;border:1px solid var(--line);box-shadow:0 12px 30px #08121e88}
 [data-theme="dark"] .build__palette b:first-child{box-shadow:inset 0 0 0 1px rgba(243,240,231,.22)}
@@ -702,7 +702,7 @@ html.menu-open .ghosts{opacity:0}
 [data-theme="dark"] .deck__card{box-shadow:0 24px 56px rgba(0,0,0,.55)}
 [data-theme="dark"] .deck__card--paper{--edge:rgba(243,240,231,.12);--muted:#b9b5aa;--stroke:rgba(243,240,231,.09);--dot:var(--brand-text);background:#222222;color:#f3f0e7}
 [data-theme="dark"] .deck__card--ink{--edge:rgba(18,18,18,.12);--muted:#55524b;--stroke:rgba(18,18,18,.09);--dot:var(--hot);background:#f3f0e7;color:#121212}
-[data-theme="dark"] .deck__card--stone{--edge:rgba(243,240,231,.14);--muted:rgba(243,240,231,.85);--stroke:rgba(243,240,231,.16);--dot:var(--hot);background:linear-gradient(145deg,#2b2b2a 0%,#1c1c1c 100%);color:#f3f0e7}
+[data-theme="dark"] .deck__card--stone{--edge:rgba(243,240,231,.14);--muted:rgba(243,240,231,.85);--stroke:rgba(243,240,231,.16);--dot:var(--hot);background:#2b2b2a;color:#f3f0e7}
 [data-theme="dark"] .deck__card--ivory{--edge:rgba(243,240,231,.14);--muted:#b9b5aa;--stroke:rgba(243,240,231,.09);--dot:var(--hot);background:#161616;color:#f3f0e7}
 [data-theme="dark"] .print{background:#2a2a2a;border:1px solid rgba(243,240,231,.1);box-shadow:0 18px 40px rgba(0,0,0,.62)}
 [data-theme="dark"] .cert-modal__panel{background:#222222;border:1px solid var(--line);color:var(--ink)}

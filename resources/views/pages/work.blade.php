@@ -23,7 +23,7 @@
     <div class="grid">
       @foreach($projects as $p)
       <a class="card" data-y="{{ $p->year }}" href="/project/{{ $p->slug }}">
-        <div class="card__img" style="background:{{ $p->bg }}"><img src="{{ $p->image }}" alt="{{ $p->title }}" loading="lazy" decoding="async"></div>
+        <div class="card__img" style="background:var(--paper-2)"><img src="{{ $p->image }}" alt="{{ $p->title }}" loading="lazy" decoding="async"></div>
         <div class="card__row"><h2 class="card__t">{{ $p->title }}</h2><span class="card__year mono">{{ $p->year }}</span></div>
       </a>
       @endforeach

@@ -694,9 +694,7 @@ class HeroLiquid {
             float trail = texture(letters, uv - push * 1.6).a;
             float smear = clamp(trail - ink, 0.0, 1.0);
             float stir = smoothstep(0.25, 1.4, speed);
-            vec3 colour = mix(blue, hot, stir * 0.9);
-            colour = mix(colour, paper, smoothstep(1.6, 3.2, speed) * 0.55);
-            colour = mix(colour, hot, step(ink, smear));
+            vec3 colour = mix(blue, hot, step(ink, smear));
             float alpha = max(ink, smear * 0.92) * (1.0 - smoothstep(0.55, 1.0, leave));
             fragColor = vec4(colour * alpha, alpha);
           }`
@@ -2257,8 +2255,7 @@ class FooterCodeHands {
           float ink = texture(glyphs, (place + vec2(inside.x, 1.0 - inside.y)) / glyphGrid).a;
           float near = pointer.z * (1.0 - smoothstep(0.0, 1.0, distance((id + 0.5) * cell, pointer.xy) / (grid.y * cell.y * 0.3)));
           float alpha = ink * max(step(0.18, lit.r) * (0.65 + 0.35 * smoothstep(0.2, 0.7, lit.r)), near);
-          vec3 tint = mix(colour, paper, smoothstep(0.45, 0.95, lit.r) * 0.55);
-          fragColor = vec4(mix(tint, hot, near * 0.85) * alpha, alpha);
+          fragColor = vec4(mix(colour, hot, step(0.5, near)) * alpha, alpha);
         }`
       );
 
@@ -2593,8 +2590,7 @@ class FooterFluidField {
             vec2 v = texture(velocity, vUv).xy;
             float speed = length(v);
             float turn = 0.5 + 0.5 * cos(atan(v.y, v.x) * 2.0);
-            vec3 colour = mix(blue, orange, turn);
-            colour = mix(colour, paper, smoothstep(0.8, 2.2, speed) * 0.6);
+            vec3 colour = blue;
             float alpha = smoothstep(0.01, 0.45, speed) * texture(mask, vUv).a;
             fragColor = vec4(colour * alpha, alpha);
           }`
