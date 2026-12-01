@@ -298,8 +298,8 @@ class Ghosts {
       [0.9, 0.24],
     ];
     const specs = [
-      { name: "Antigravity", color: "#1f72a5" },
-      { name: "Claude Code", color: "#eb6eff" },
+      { name: "Antigravity", color: "#3a1fff" },
+      { name: "Claude Code", color: "#ff5b2e" },
     ];
     this.cursors = specs.map((spec, idx) => {
       const el = document.createElement("div");
@@ -931,9 +931,9 @@ class HeroLiquid {
     gl.enable(gl.BLEND);
     gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
     const dark = isDarkTheme();
-    const inkR = lerp(dark ? 246 : 15, dark ? 110 : 31, this.tint) / 255;
-    const inkG = lerp(dark ? 249 : 29, dark ? 196 : 114, this.tint) / 255;
-    const inkB = lerp(dark ? 252 : 46, dark ? 247 : 165, this.tint) / 255;
+    const inkR = lerp(dark ? 243 : 18, dark ? 143 : 58, this.tint) / 255;
+    const inkG = lerp(dark ? 240 : 18, dark ? 128 : 31, this.tint) / 255;
+    const inkB = lerp(dark ? 231 : 18, dark ? 255 : 255, this.tint) / 255;
 
     this.runPass(this.progs.comp, null, this.canvas.width, this.canvas.height, (u) => {
       gl.clearColor(0, 0, 0, 0);
@@ -948,8 +948,8 @@ class HeroLiquid {
       gl.uniform1f(u.intro, this.intro);
       gl.uniform1f(u.leave, this.leave);
       gl.uniform3f(u.blue, inkR, inkG, inkB);
-      gl.uniform3f(u.hot, 235 / 255, 110 / 255, 255 / 255);
-      gl.uniform3f(u.paper, 246 / 255, 249 / 255, 252 / 255);
+      gl.uniform3f(u.hot, 255 / 255, 91 / 255, 46 / 255);
+      gl.uniform3f(u.paper, 243 / 255, 240 / 255, 231 / 255);
     });
     gl.disable(gl.BLEND);
   }
@@ -965,7 +965,7 @@ class HeroLiquid {
     ctx.drawImage(this.sheet, 0, 0);
     ctx.globalCompositeOperation = "source-in";
     const dark = isDarkTheme();
-    ctx.fillStyle = mixHex(dark ? "#f6f9fc" : "#0f1d2e", dark ? "#6ec4f7" : "#1f72a5", this.tint);
+    ctx.fillStyle = mixHex(dark ? "#f3f0e7" : "#121212", dark ? "#8f80ff" : "#3a1fff", this.tint);
     ctx.fillRect(0, 0, this.canvas.width, this.canvas.height);
     ctx.restore();
   }
@@ -1253,7 +1253,7 @@ function initHero() {
       if (br) ghosts?.place(0, br.right, br.bottom);
     }, 2.5);
 
-    // 3.65s: Palette pops up, picker selects #1F72A5
+    // 3.65s: Palette pops up, picker selects #3a1fff
     setTimeout(() => {
       const br = boxEl?.getBoundingClientRect();
       const sr = section.getBoundingClientRect();
@@ -1267,7 +1267,7 @@ function initHero() {
 
     setTimeout(() => {
       paletteEl?.classList.add("is-picked");
-      ghosts?.say(1, "#1F72A5 💙", 1500);
+      ghosts?.say(1, "#3a1fff 💙", 1500);
     }, 4200);
     tween(0.55, easePower1InOut, (v) => {
       ink.tint = v;
@@ -1864,8 +1864,8 @@ function updateScrollAnimations() {
       const opsz = Math.round(clamp(fs * 0.75, 12, 96));
       const ls = lerp(0, -0.05, s[2]);
       const lh = lerp(lerp(1.5, 1.1, s[0]), 0.92, s[2]);
-      const keyHex = mixHex(dark ? "#f6f9fc" : "#0f1d2e", dark ? "#6ec4f7" : "#1f72a5", s[3]);
-      const boardHex = mixHex(dark ? "#13263b" : "#ffffff", dark ? "#0d1b2a" : "#f6f9fc", s[3]);
+      const keyHex = mixHex(dark ? "#f3f0e7" : "#121212", dark ? "#8f80ff" : "#3a1fff", s[3]);
+      const boardHex = mixHex(dark ? "#2a2a2a" : "#ffffff", dark ? "#1a1a1a" : "#f3f0e7", s[3]);
 
       decideText.style.setProperty("--fs", fs.toFixed(2));
       decideText.style.setProperty("--wght", String(wght));
@@ -2431,9 +2431,9 @@ class FooterCodeHands {
       gl.uniform2f(u.letterGrid, 256, 128);
       gl.uniform1f(u.roll, Math.floor(this.time * 2));
       gl.uniform3f(u.pointer, this.ptr.x, this.ptr.y, this.near);
-      gl.uniform3f(u.colour, 58 / 255, 154 / 255, 217 / 255);
-      gl.uniform3f(u.paper, 246 / 255, 249 / 255, 252 / 255);
-      gl.uniform3f(u.hot, 235 / 255, 110 / 255, 255 / 255);
+      gl.uniform3f(u.colour, 107 / 255, 85 / 255, 255 / 255);
+      gl.uniform3f(u.paper, 243 / 255, 240 / 255, 231 / 255);
+      gl.uniform3f(u.hot, 255 / 255, 91 / 255, 46 / 255);
     });
     gl.disable(gl.BLEND);
   }
@@ -2806,9 +2806,9 @@ class FooterFluidField {
       gl.clear(gl.COLOR_BUFFER_BIT);
       bindTex(0, this.vel[0].tex, u.velocity);
       bindTex(1, this.maskTex, u.mask);
-      gl.uniform3f(u.blue, 58 / 255, 154 / 255, 217 / 255);
-      gl.uniform3f(u.orange, 235 / 255, 110 / 255, 255 / 255);
-      gl.uniform3f(u.paper, 255 / 255, 236 / 255, 194 / 255);
+      gl.uniform3f(u.blue, 107 / 255, 85 / 255, 255 / 255);
+      gl.uniform3f(u.orange, 255 / 255, 91 / 255, 46 / 255);
+      gl.uniform3f(u.paper, 243 / 255, 240 / 255, 231 / 255);
     });
     gl.disable(gl.BLEND);
   }
@@ -3512,7 +3512,7 @@ function initAboutPage() {
             alpha: 1,
             floatAmp: 3.0,
             phase: Math.random() * Math.PI * 2,
-            color: i % 4 === 0 ? "#eb6eff" : i % 3 === 0 ? "#6ec4f7" : i % 5 === 0 ? "#b2c95e" : "rgba(246,249,252,0.5)",
+            color: i % 4 === 0 ? "#ff5b2e" : i % 3 === 0 ? "#8f80ff" : i % 5 === 0 ? "#c9c5ba" : "rgba(243,240,231,0.5)",
           });
         }
       };
@@ -3520,7 +3520,7 @@ function initAboutPage() {
       const buildParticlesFromCanvas = (offW, offH, step, isPhoto) => {
         const imgData = oCtx.getImageData(0, 0, offW, offH).data;
         const list = [];
-        const fallbackPalette = ["#f5f5ef", "#f5f5ef", "#8da332", "#5db2e6", "#eb6eff"];
+        const fallbackPalette = ["#f5f5ef", "#f5f5ef", "#55524b", "#6b55ff", "#ff5b2e"];
         const halfH = offH * 0.5;
         const halfW = offW * 0.5;
         for (let y = 0; y < offH; y += step) {
@@ -3551,7 +3551,7 @@ function initAboutPage() {
                 floatAmp = 1.15;
               } else {
                 const isBlue = r < 160 && b > 200;
-                color = isBlue ? "#5db2e6" : fallbackPalette[Math.floor(Math.random() * fallbackPalette.length)];
+                color = isBlue ? "#6b55ff" : fallbackPalette[Math.floor(Math.random() * fallbackPalette.length)];
                 size = 1.4 + Math.random() * 1.9;
               }
               list.push({
@@ -3592,7 +3592,7 @@ function initAboutPage() {
         oCtx.bezierCurveTo(158, 130, 192, 150, 194, 224);
         oCtx.closePath();
         oCtx.fill();
-        oCtx.strokeStyle = "#1f72a5";
+        oCtx.strokeStyle = "#3a1fff";
         oCtx.lineWidth = 5;
         oCtx.beginPath();
         oCtx.roundRect(92, 74, 23, 15, 5);

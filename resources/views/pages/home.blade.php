@@ -27,7 +27,7 @@
   <div class="build" aria-hidden="true">
     <div class="build__frame"><span class="build__name mono"><svg viewBox="0 0 12 12"><path d="M3.5 1v10M8.5 1v10M1 3.5h10M1 8.5h10"></path></svg>Hero · <em>Desktop</em></span></div>
     <div class="build__box"><i data-handle="nw"></i><i data-handle="ne"></i><i data-handle="sw"></i><i data-handle="se"></i><span class="build__size mono">Bricolage · 255 px</span></div>
-    <div class="build__palette"><b style="--c:#515d1c"></b><b style="--c:#eb6eff"></b><b style="--c:#1f72a5"></b></div>
+    <div class="build__palette"><b style="--c:#2b2b2a"></b><b style="--c:#ff5b2e"></b><b style="--c:#3a1fff"></b></div>
     <div class="build__guide"><span class="mono">173</span></div>
   </div>
   <div class="hero__inner">
@@ -84,7 +84,7 @@
           $iconSrc = $p->icon ?: (file_exists(public_path(ltrim($iconRel, '/'))) ? $iconRel : $p->image);
           $tabletSrc = $p->mockup_tablet ?: (file_exists(public_path(ltrim($tabletRel, '/'))) ? $tabletRel : $p->image);
           $phoneSrc = $p->mockup_phone ?: (file_exists(public_path(ltrim($phoneRel, '/'))) ? $phoneRel : ($p->hero ?: $p->image));
-          $badgeColors = ['#1F72A5', '#EB6EFF', '#515D1C', '#0f1d2e'];
+          $badgeColors = ['#3a1fff', '#ff5b2e', '#2b2b2a', '#121212'];
         @endphp
         <article class="feat-item" role="listitem" data-feat-item tabindex="0">
           <div class="feat-item__stage" aria-hidden="true">

@@ -8,13 +8,13 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
-  <meta name="theme-color" content="#1F72A5">
+  <meta name="theme-color" content="#3a1fff">
   <style>
     @font-face{font-family:"Bricolage Grotesque";font-style:normal;font-weight:200 800;font-display:swap;src:url(/assets/bricolage.woff2) format("woff2")}
     @font-face{font-family:"JetBrains Mono";font-style:normal;font-weight:400 700;font-display:swap;src:url(/assets/jbmono.woff2) format("woff2")}
     :root{
-      --paper:#f6f9fc; --paper2:#e9f1f7; --ink:#0f1d2e; --ink2:#4a5d73;
-      --line:rgba(15,29,46,.12); --brand:#1f72a5; --moss:#515d1c; --hot:#eb6eff;
+      --paper:#f3f0e7; --paper2:#e8e3d6; --ink:#121212; --ink2:#55524b;
+      --line:rgba(18,18,18,.12); --brand:#3a1fff; --moss:#2b2b2a; --hot:#ff5b2e;
       --display:"Bricolage Grotesque",system-ui,sans-serif;
       --mono:"JetBrains Mono",ui-monospace,monospace;
       --ease:cubic-bezier(.16,1,.3,1);
@@ -32,11 +32,11 @@
     .adm-link:hover{border-color:var(--ink);background:var(--paper)}
     .adm-link.is-active{background:var(--brand);color:#fff;border-color:var(--brand)}
     .adm-btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:99px;border:0;background:var(--brand);color:#fff;font-family:var(--display);font-weight:600;font-size:14px;cursor:pointer;transition:.2s}
-    .adm-btn:hover{background:#175982}
+    .adm-btn:hover{background:#2a12d6}
     .adm-btn--dark{background:var(--ink)}
     .adm-btn--dark:hover{background:var(--moss)}
-    .adm-btn--hot{background:var(--hot);color:#0f1d2e}
-    .adm-btn--hot:hover{background:#d44ceb;color:#fff}
+    .adm-btn--hot{background:var(--hot);color:#121212}
+    .adm-btn--hot:hover{background:#e84a1f;color:#fff}
     .adm-btn--ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
     .adm-btn--ghost:hover{background:var(--paper);border-color:var(--ink)}
     .adm-btn--danger{background:transparent;color:#b91c1c;border:1px solid rgba(185,28,28,.35);padding:7px 13px;font-size:12px;font-family:var(--mono)}
@@ -44,14 +44,14 @@
     .adm-wrap{max-width:1180px;margin:0 auto;padding:36px clamp(16px,3vw,40px) 80px}
     .adm-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:28px}
     .adm-title{margin:0;font-size:clamp(32px,4.5vw,56px);font-weight:800;letter-spacing:-.045em;line-height:.95}
-    .adm-err{margin-bottom:20px;padding:12px 16px;border-radius:12px;background:#eb6eff18;border:1px solid var(--hot);color:#8e1aa6;font-family:var(--mono);font-size:12px}
+    .adm-err{margin-bottom:20px;padding:12px 16px;border-radius:12px;background:#ff5b2e18;border:1px solid var(--hot);color:#b3330d;font-family:var(--mono);font-size:12px}
     .adm-card{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden}
     .adm-table{width:100%;border-collapse:collapse}
     .adm-table th,.adm-table td{padding:14px 16px;text-align:left;border-bottom:1px solid var(--line);vertical-align:middle}
     .adm-table th{font-family:var(--mono);font-size:11px;text-transform:uppercase;color:var(--ink2);background:var(--paper2)}
     .adm-thumb{width:96px;height:48px;border-radius:8px;object-fit:cover;background:var(--paper2);border:1px solid var(--line);display:block}
     .badge{display:inline-block;padding:3px 9px;border-radius:99px;font-family:var(--mono);font-size:11px;border:1px solid var(--line)}
-    .badge--blue{background:#1f72a514;color:var(--brand);border-color:#1f72a533}
+    .badge--blue{background:#3a1fff14;color:var(--brand);border-color:#3a1fff33}
     .badge--orange{background:#515d1c16;color:var(--moss);border-color:#515d1c38}
     .fld-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
     .fld{display:flex;flex-direction:column;gap:6px;margin-bottom:16px}
@@ -69,8 +69,8 @@
     .adm-toast{position:relative;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;padding:14px 16px 16px;border-radius:16px;background:var(--ink);color:var(--paper);box-shadow:0 20px 50px rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.1);pointer-events:auto;overflow:hidden;animation:toast-in .45s var(--ease);transition:opacity .28s,transform .35s var(--ease)}
     .adm-toast.is-leaving{opacity:0;transform:translateY(12px) scale(.96)}
     @keyframes toast-in{0%{opacity:0;transform:translateY(16px) scale(.95)}}
-    .adm-toast__dot{width:10px;height:10px;border-radius:50%;background:var(--brand);box-shadow:0 0 0 4px #1f72a538}
-    .adm-toast--err .adm-toast__dot{background:var(--hot);box-shadow:0 0 0 4px #eb6eff38}
+    .adm-toast__dot{width:10px;height:10px;border-radius:50%;background:var(--brand);box-shadow:0 0 0 4px #3a1fff38}
+    .adm-toast--err .adm-toast__dot{background:var(--hot);box-shadow:0 0 0 4px #ff5b2e38}
     .adm-toast__body{min-width:0}
     .adm-toast__label{margin:0;font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:#a39f95}
     .adm-toast__msg{margin:2px 0 0;font-size:14px;font-weight:600;line-height:1.35;color:#fff}
