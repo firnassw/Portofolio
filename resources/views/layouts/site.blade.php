@@ -32,6 +32,35 @@
   <meta name="twitter:title" content="{{ $title }}">
   <meta name="twitter:description" content="{{ $description }}">
   <meta name="twitter:image" content="{{ $ogImage }}">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": "{{ url('/') }}#person",
+        "name": "Wahid Firnas",
+        "url": "{{ url('/') }}",
+        "jobTitle": "Information Systems Student",
+        "description": "Information Systems student in Yogyakarta building thoughtful interfaces, Laravel web applications, and data-informed digital products.",
+        "sameAs": [
+          "https://www.linkedin.com/in/wahid-firnas/",
+          "https://github.com/firnassw",
+          "https://www.instagram.com/firnassw/"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "{{ url('/') }}#website",
+        "url": "{{ url('/') }}",
+        "name": "Wahid Firnas – Portfolio",
+        "description": "Portfolio of Wahid Firnas, an Information Systems student in Yogyakarta building thoughtful interfaces, Laravel web applications, and data-informed digital products.",
+        "inLanguage": "en",
+        "author": { "@id": "{{ url('/') }}#person" }
+      }
+    ]
+  }
+  </script>
   <link rel="preload" href="/assets/bricolage.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/jbmono.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -39,18 +68,7 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
   <meta name="theme-color" content="#3a1fff">
-  <script>
-    (function () {
-      try {
-        var saved = localStorage.getItem('wf-theme');
-        var theme = saved === 'dark' || saved === 'light'
-          ? saved
-          : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-        document.documentElement.dataset.theme = theme;
-        document.documentElement.style.colorScheme = theme;
-      } catch (e) {}
-    })();
-  </script>
+  <script src="/assets/theme.js"></script>
   <link rel="stylesheet" href="/assets/style.css">
   <script defer src="/assets/site.js"></script>
 </head>
@@ -63,48 +81,7 @@
   </div>
   <p class="loader__count mono"><span>0</span>%</p>
 </div>
-<script>
-  (function () {
-    var MIN_TIME = 1.2, FONT_WAIT = 2500, LOAD_WAIT = 6000;
-    var root = document.querySelector('.loader'), fill = root.querySelector('.loader__word--fill'), count = root.querySelector('.loader__count span');
-    document.documentElement.classList.add('is-loading');
-    root.querySelectorAll('.loader__word').forEach(function (word) {
-      var letters = word.textContent.split('');
-      word.innerHTML = letters.map(function (ch, i) { return '<span style="--d:' + Math.abs(i - (letters.length - 1) / 2) + '">' + (ch === ' ' ? '&nbsp;' : ch) + '</span>'; }).join('');
-    });
-    var fontsReady = document.fonts ? Promise.race([
-      Promise.all([document.fonts.load('800 100px "Bricolage Grotesque"', 'wahid firnas'), document.fonts.load('400 14px "JetBrains Mono"', '0%')]),
-      new Promise(function (r) { setTimeout(r, FONT_WAIT); })
-    ]).catch(function () {}) : Promise.resolve();
-    var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    window.sbFilled = fontsReady.then(function () {
-      root.classList.add('is-ready');
-      if (reduced) return;
-      return new Promise(function (done) {
-        var started = performance.now(), loaded = 0.75, reach = function () { loaded = 1; };
-        if (document.readyState === 'complete') reach(); else window.addEventListener('load', reach, { once: true });
-        setTimeout(reach, LOAD_WAIT);
-        var skipped = false, skip = function () { skipped = true; };
-        window.addEventListener('pointerdown', skip, { once: true });
-        window.addEventListener('keydown', skip, { once: true });
-        var progress = 0, step = function () {
-          var elapsed = (performance.now() - started) / 1000;
-          var known = loaded < 1 ? loaded + (0.95 - loaded) * (1 - Math.exp(-elapsed / 5)) : 1;
-          var target = skipped ? known : Math.min(elapsed / MIN_TIME, known);
-          progress = Math.min(target, progress + Math.max((target - progress) * 0.14, 0.008));
-          count.textContent = String(Math.round(progress * 100));
-          fill.style.setProperty('--empty', ((1 - Math.pow(progress, 1.45)) * 100).toFixed(2) + '%');
-          if (progress < 0.999) requestAnimationFrame(step); else {
-            count.textContent = '100';
-            fill.style.setProperty('--empty', '0%');
-            done();
-          }
-        };
-        requestAnimationFrame(step);
-      });
-    });
-  })();
-</script>
+<script src="/assets/loader.js"></script>
 @endif
 <a class="skip" href="#main">Skip to content</a>
 
@@ -197,9 +174,9 @@
     <nav aria-label="Legal">
       <p class="foot__label">Legal</p>
       <div class="foot__list">
-        <a href="/impressum">Imprint</a>
-        <a href="/datenschutz">Privacy Policy</a>
-        <a href="/agb">Terms</a>
+        <a href="/imprint">Imprint</a>
+        <a href="/privacy">Privacy Policy</a>
+        <a href="/terms">Terms</a>
       </div>
     </nav>
     <p class="foot__copy"><img class="foot__mark" src="/assets/logo/logo-wahid-white.svg" alt="" width="32" height="32" loading="lazy" decoding="async"><span>© 2026 Wahid Firnas</span></p>

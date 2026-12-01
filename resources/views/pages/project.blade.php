@@ -86,7 +86,7 @@
   <a class="next__link" href="/project/{{ $nextProject->slug }}">
     <p class="next__label mono">Next project <span class="next__index">{{ str_pad((string) $nextIndex, 2, '0', STR_PAD_LEFT) }} / {{ str_pad((string) $projects->count(), 2, '0', STR_PAD_LEFT) }}</span></p>
     <p class="next__title"><span class="next__name">{{ $nextProject->title }}</span> <i aria-hidden="true">→</i></p>
-    <figure class="next__shot" aria-hidden="true"><img src="{{ $nextProject->image }}" alt="" decoding="async" loading="lazy"></figure>
+    <figure class="next__shot" aria-hidden="true"><img src="{{ $nextProject->image }}" alt="{{ $nextProject->title }}" decoding="async" loading="lazy"></figure>
   </a>
 </section>
 <script id="projects-data" type="application/json">{!! $projectsJson !!}</script>

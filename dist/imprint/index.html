@@ -3,19 +3,48 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="This portfolio stores no visitor tracking profiles or analytics cookies. Contact form details are only used to compose an email draft directly on your device.">
-  <title>Privacy Policy – Wahid Firnas</title>
-  <link rel="canonical" href="https://wahid-firnas.netlify.app/datenschutz">
+  <meta name="description" content="Personal portfolio of Wahid Firnas, Information Systems student and web developer based in Yogyakarta, Indonesia. Contact: firnaswahid@gmail.com.">
+  <title>Imprint – Wahid Firnas</title>
+  <link rel="canonical" href="https://wahid-firnas.my.id/imprint">
   <meta property="og:site_name" content="Wahid Firnas">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Privacy Policy – Wahid Firnas">
-  <meta property="og:description" content="This portfolio stores no visitor tracking profiles or analytics cookies. Contact form details are only used to compose an email draft directly on your device.">
-  <meta property="og:url" content="https://wahid-firnas.netlify.app/datenschutz">
-  <meta property="og:image" content="https://wahid-firnas.netlify.app/icon-512.png">
+  <meta property="og:title" content="Imprint – Wahid Firnas">
+  <meta property="og:description" content="Personal portfolio of Wahid Firnas, Information Systems student and web developer based in Yogyakarta, Indonesia. Contact: firnaswahid@gmail.com.">
+  <meta property="og:url" content="https://wahid-firnas.my.id/imprint">
+  <meta property="og:image" content="https://wahid-firnas.my.id/icon-512.png">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Privacy Policy – Wahid Firnas">
-  <meta name="twitter:description" content="This portfolio stores no visitor tracking profiles or analytics cookies. Contact form details are only used to compose an email draft directly on your device.">
-  <meta name="twitter:image" content="https://wahid-firnas.netlify.app/icon-512.png">
+  <meta name="twitter:title" content="Imprint – Wahid Firnas">
+  <meta name="twitter:description" content="Personal portfolio of Wahid Firnas, Information Systems student and web developer based in Yogyakarta, Indonesia. Contact: firnaswahid@gmail.com.">
+  <meta name="twitter:image" content="https://wahid-firnas.my.id/icon-512.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": "https://wahid-firnas.my.id#person",
+        "name": "Wahid Firnas",
+        "url": "https://wahid-firnas.my.id",
+        "jobTitle": "Information Systems Student",
+        "description": "Information Systems student in Yogyakarta building thoughtful interfaces, Laravel web applications, and data-informed digital products.",
+        "sameAs": [
+          "https://www.linkedin.com/in/wahid-firnas/",
+          "https://github.com/firnassw",
+          "https://www.instagram.com/firnassw/"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://wahid-firnas.my.id#website",
+        "url": "https://wahid-firnas.my.id",
+        "name": "Wahid Firnas – Portfolio",
+        "description": "Portfolio of Wahid Firnas, an Information Systems student in Yogyakarta building thoughtful interfaces, Laravel web applications, and data-informed digital products.",
+        "inLanguage": "en",
+        "author": { "@id": "https://wahid-firnas.my.id#person" }
+      }
+    ]
+  }
+  </script>
   <link rel="preload" href="/assets/bricolage.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/jbmono.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -23,18 +52,7 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
   <meta name="theme-color" content="#3a1fff">
-  <script>
-    (function () {
-      try {
-        var saved = localStorage.getItem('wf-theme');
-        var theme = saved === 'dark' || saved === 'light'
-          ? saved
-          : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-        document.documentElement.dataset.theme = theme;
-        document.documentElement.style.colorScheme = theme;
-      } catch (e) {}
-    })();
-  </script>
+  <script src="/assets/theme.js"></script>
   <link rel="stylesheet" href="/assets/style.css">
   <script defer src="/assets/site.js"></script>
 </head>
@@ -79,8 +97,8 @@
 <main id="main">
   <section class="page-hero">
   <p class="eyebrow mono">Legal</p>
-  <h1 style="font-size:clamp(56px,9vw,130px)">Privacy Policy.</h1>
-  <p class="lede">This portfolio stores no visitor tracking profiles or analytics cookies. Contact form details are only used to compose an email draft directly on your device.</p>
+  <h1 style="font-size:clamp(56px,9vw,130px)">Imprint.</h1>
+  <p class="lede">Personal portfolio of Wahid Firnas, Information Systems student and web developer based in Yogyakarta, Indonesia. Contact: firnaswahid@gmail.com.</p>
 </section>
     <section class="outro" id="outro">
     <svg class="ribbon" viewBox="0 0 1440 900" preserveAspectRatio="none" fill="none" aria-hidden="true" data-stay=""><path d="M -80 810 C 310 864 540 657 540 450 C 540 350.6 620.6 270 720 270 C 819.4 270 900 350.6 900 450 C 900 549.4 819.4 630 720 630 C 620.6 630 540 549.4 540 450 C 540 350.6 620.6 270 720 270 C 981 270 1123 144 1520 72"></path></svg>
@@ -135,9 +153,9 @@
     <nav aria-label="Legal">
       <p class="foot__label">Legal</p>
       <div class="foot__list">
-        <a href="/impressum">Imprint</a>
-        <a href="/datenschutz">Privacy Policy</a>
-        <a href="/agb">Terms</a>
+        <a href="/imprint">Imprint</a>
+        <a href="/privacy">Privacy Policy</a>
+        <a href="/terms">Terms</a>
       </div>
     </nav>
     <p class="foot__copy"><img class="foot__mark" src="/assets/logo/logo-wahid-white.svg" alt="" width="32" height="32" loading="lazy" decoding="async"><span>© 2026 Wahid Firnas</span></p>

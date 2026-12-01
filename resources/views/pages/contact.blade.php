@@ -18,6 +18,7 @@
   </div>
 </section>
 <section class="form-s">
+  <noscript><p style="margin:0 0 18px">This form needs JavaScript to prepare an email draft. You can email Wahid directly instead: <a href="mailto:firnaswahid@gmail.com" style="text-decoration:underline">firnaswahid@gmail.com</a>.</p></noscript>
   <form class="form" id="contact-form" action="#" method="post" novalidate>
     <div class="sentence">
       Hi, I'm <input class="in-name" type="text" name="name" aria-label="Your name" placeholder="your name" autocomplete="name">
@@ -29,7 +30,7 @@
     </div>
     <label class="hp">Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
     <div class="msg"><label class="eyebrow" for="message">Anything else? (optional)</label><textarea id="message" name="message" placeholder="Tell me about your project, your idea, or what you'd like to build …"></textarea></div>
-    <div class="send"><button type="submit">Send inquiry →</button><p>This form prepares a pre-filled email draft in your mail app — no data is stored on this server. See the <a href="/datenschutz" style="text-decoration:underline">Privacy Policy</a>.</p></div>
+    <div class="send"><button type="submit">Send inquiry →</button><p>This form prepares a pre-filled email draft in your mail app — no data is stored on this server. Prefer email directly? Write to <a href="mailto:firnaswahid@gmail.com" style="text-decoration:underline">firnaswahid@gmail.com</a>. See the <a href="/privacy" style="text-decoration:underline">Privacy Policy</a>.</p></div>
     <p class="form__status mono" role="status" aria-live="polite"></p>
   </form>
 </section>

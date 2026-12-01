@@ -107,9 +107,9 @@ class PortfolioController extends Controller
     public function legal(string $page)
     {
         $map = [
-            'impressum' => ['title' => 'Imprint', 'desc' => 'Personal portfolio of Wahid Firnas, Information Systems student and web developer based in Yogyakarta, Indonesia. Contact: firnaswahid@gmail.com.'],
-            'datenschutz' => ['title' => 'Privacy Policy', 'desc' => 'This portfolio stores no visitor tracking profiles or analytics cookies. Contact form details are only used to compose an email draft directly on your device.'],
-            'agb' => ['title' => 'Terms & Conditions', 'desc' => 'All case studies, visual assets, and code presented on this site belong to Wahid Firnas unless otherwise noted with project collaborators.'],
+            'imprint' => ['title' => 'Imprint', 'desc' => 'Personal portfolio of Wahid Firnas, Information Systems student and web developer based in Yogyakarta, Indonesia. Contact: firnaswahid@gmail.com.'],
+            'privacy' => ['title' => 'Privacy Policy', 'desc' => 'This portfolio stores no visitor tracking profiles or analytics cookies. Contact form details are only used to compose an email draft directly on your device.'],
+            'terms' => ['title' => 'Terms & Conditions', 'desc' => 'All case studies, visual assets, and code presented on this site belong to Wahid Firnas unless otherwise noted with project collaborators.'],
         ];
 
         abort_unless(isset($map[$page]), 404);
@@ -129,6 +129,9 @@ class PortfolioController extends Controller
             ['loc' => url('/work'), 'changefreq' => 'weekly', 'priority' => '0.9'],
             ['loc' => url('/about'), 'changefreq' => 'monthly', 'priority' => '0.8'],
             ['loc' => url('/contact'), 'changefreq' => 'monthly', 'priority' => '0.7'],
+            ['loc' => url('/imprint'), 'changefreq' => 'yearly', 'priority' => '0.3'],
+            ['loc' => url('/privacy'), 'changefreq' => 'yearly', 'priority' => '0.3'],
+            ['loc' => url('/terms'), 'changefreq' => 'yearly', 'priority' => '0.3'],
         ];
 
         foreach ($projects as $project) {
