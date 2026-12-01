@@ -305,7 +305,7 @@ html.menu-open{overflow:hidden}
 /* footer */
 .foot{position:sticky;bottom:calc(var(--foot-over,0px) * -1);z-index:0;display:flex;flex-direction:column;min-height:100svh;padding:92px var(--gutter) 0;overflow:hidden;background:var(--surface-dark);color:var(--on-dark)}
 .foot__head,.foot__links,.foot__stage{z-index:1}
-.foot__label{margin:0 0 10px;color:var(--hot);text-transform:uppercase;font-size:11px}
+.foot__label{margin:0 0 10px;color:var(--grey);text-transform:uppercase;font-size:11px}
 .foot a{width:fit-content;transition:color .2s}
 .foot a:hover{color:var(--hot)}
 .foot__head{position:relative;display:flex;justify-content:space-between;align-items:flex-start;gap:24px}

@@ -2590,7 +2590,8 @@ class FooterFluidField {
             vec2 v = texture(velocity, vUv).xy;
             float speed = length(v);
             float turn = 0.5 + 0.5 * cos(atan(v.y, v.x) * 2.0);
-            vec3 colour = blue;
+            vec3 colour = mix(blue, orange, turn);
+            colour = mix(colour, paper, smoothstep(0.8, 2.2, speed) * 0.6);
             float alpha = smoothstep(0.01, 0.45, speed) * texture(mask, vUv).a;
             fragColor = vec4(colour * alpha, alpha);
           }`
@@ -2802,7 +2803,7 @@ class FooterFluidField {
       gl.clear(gl.COLOR_BUFFER_BIT);
       bindTex(0, this.vel[0].tex, u.velocity);
       bindTex(1, this.maskTex, u.mask);
-      gl.uniform3f(u.blue, 107 / 255, 85 / 255, 255 / 255);
+      gl.uniform3f(u.blue, 58 / 255, 31 / 255, 255 / 255);
       gl.uniform3f(u.orange, 255 / 255, 91 / 255, 46 / 255);
       gl.uniform3f(u.paper, 243 / 255, 240 / 255, 231 / 255);
     });
