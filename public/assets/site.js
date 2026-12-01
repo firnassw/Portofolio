@@ -4325,16 +4325,16 @@ function initSmoothScroll() {
   const step = (now) => {
     const dt = lastTime ? clamp((now - lastTime) / 1000, 0.001, 0.05) : 1 / 60;
     lastTime = now;
-    const alpha = 1 - Math.exp(-13.5 * dt);
+    const alpha = 1 - Math.exp(-6.2 * dt);
     currentY += (targetY - currentY) * alpha;
-    if (Math.abs(targetY - currentY) < 0.4) {
+    if (Math.abs(targetY - currentY) < 0.25) {
       currentY = targetY;
       rafId = 0;
     } else {
       rafId = requestAnimationFrame(step);
     }
     lastWrittenY = currentY;
-    window.scrollTo(0, currentY);
+    window.scrollTo({ top: currentY, behavior: "instant" });
     syncAnimationsNow();
   };
 
@@ -4346,7 +4346,7 @@ function initSmoothScroll() {
     const dist = Math.abs(endY - startY);
     if (dist < 1) {
       currentY = targetY = lastWrittenY = endY;
-      window.scrollTo(0, endY);
+      window.scrollTo({ top: endY, behavior: "instant" });
       syncAnimationsNow();
       return;
     }
@@ -4354,7 +4354,7 @@ function initSmoothScroll() {
     anchorAnim = tween(dur, easePower3Out, (p) => {
       const y = lerp(startY, endY, p);
       currentY = targetY = lastWrittenY = y;
-      window.scrollTo(0, y);
+      window.scrollTo({ top: y, behavior: "instant" });
       syncAnimationsNow();
     });
   };
@@ -4364,18 +4364,13 @@ function initSmoothScroll() {
     (e) => {
       if (e.ctrlKey || e.deltaY === 0) return;
       if (shouldBypassWheel(e.target, e.deltaY)) return;
-      const isTrackpad = e.deltaMode === 0 && (Math.abs(e.deltaY) < 40 || !Number.isInteger(e.deltaY));
-      if (isTrackpad) {
-        stopGlide();
-        stopAnchor();
-        return;
-      }
       e.preventDefault();
       stopAnchor();
       let delta = e.deltaY;
-      if (e.deltaMode === 1) delta *= 28;
-      else if (e.deltaMode === 2) delta *= (innerHeight || 900) * 0.85;
-      else delta *= 1.05;
+      if (e.deltaMode === 1) delta *= 22;
+      else if (e.deltaMode === 2) delta *= (innerHeight || 900) * 0.65;
+      else delta *= 0.72;
+      delta = clamp(delta, -240, 240);
       if (!rafId) {
         currentY = scrollY;
         targetY = scrollY;
@@ -4390,7 +4385,7 @@ function initSmoothScroll() {
   addEventListener(
     "scroll",
     () => {
-      if (Math.abs(scrollY - lastWrittenY) > 2) {
+      if (Math.abs(scrollY - lastWrittenY) > 12) {
         stopGlide();
         stopAnchor();
         currentY = targetY = lastWrittenY = scrollY;
