@@ -1,37 +1,104 @@
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="public/assets/logo/logo-wahid-white.svg">
+    <img alt="Wahid Firnas WF monogram" src="public/assets/logo/logo-wahid.svg" width="72">
+  </picture>
 
-# Wahid Firnas — Portfolio & CMS
+  <h1>Wahid Firnas Portfolio</h1>
 
-Personal portfolio website and content management system for **Wahid Firnas** ([wahid-firnas.netlify.app](https://wahid-firnas.netlify.app)), built with **Laravel 13**, vanilla JavaScript, WebGL/Canvas shaders, and SQLite.
+  <p>Personal portfolio and local Laravel CMS for Wahid Firnas, an Information Systems student in Yogyakarta focused on UI/UX, web development, and business analysis.</p>
 
-## Features
+  <p>
+    <a href="https://wahid-firnas.my.id"><img src="https://img.shields.io/badge/Live_Site-wahid--firnas.my.id-3a1fff?style=flat-square" alt="Live Site"></a>
+    <img src="https://img.shields.io/badge/Laravel-13-ff5b2e?style=flat-square" alt="Laravel 13">
+    <img src="https://img.shields.io/badge/PHP-8.3+-121212?style=flat-square" alt="PHP 8.3+">
+    <img src="https://img.shields.io/badge/Database-SQLite-121212?style=flat-square" alt="SQLite">
+    <img src="https://img.shields.io/badge/Hosting-Netlify-3a1fff?style=flat-square" alt="Netlify">
+    <img src="https://img.shields.io/badge/License-MIT-121212?style=flat-square" alt="MIT License">
+  </p>
 
-- **Interactive WebGL & Canvas**: Ink/fluid pointer displacement in the Hero section, ambient particle portrait in `/about`, raymarched ASCII SDF hands and fluid shader typography in the footer.
-- **Scroll-Driven Storytelling**: Live Figma-style typographic inspection manifesto (`.decide`), animated SVG process journey (`.process`), horizontal stacked cards, and seamless looping ribbons.
-- **Light & Dark Theme**: Mindly-inspired Soft Indigo (`#1F72A5`), Moss Green (`#515D1C`), and Ultra Pink (`#EB6EFF`) palette with View Transitions API theme switching.
-- **Admin CMS (`/admin`)**: Authenticated CRUD management for portfolio projects, mockups, gallery screenshots, and certificates backed by SQLite.
-- **Brand Identity & PWA Kit**: Custom `WF` SVG mark (`docs/brand/`), full favicon set, `apple-touch-icon`, and `site.webmanifest`.
+  <p>
+    <a href="https://wahid-firnas.my.id">Live Site</a> ·
+    <a href="#architecture">Architecture</a> ·
+    <a href="#local-setup">Setup</a> ·
+    <a href="#publishing-to-netlify">Publishing</a> ·
+    <a href="#design-tokens">Design Tokens</a>
+  </p>
+</div>
 
-## Project Structure
+## Architecture
 
-```text
-├── app/                # Laravel controllers, models, and providers
-├── bootstrap/          # Application bootstrap files
-├── config/             # Framework and service configuration
-├── database/           # SQLite database, migrations, and seeders
-├── docs/
-│   └── brand/          # Logo source files, favicons, and brand guide
-├── public/
-│   ├── assets/         # Production CSS, JS, fonts, and brand SVGs
-│   └── storage -> ...  # Symlink to storage/app/public
-├── resources/views/    # Blade layouts, public pages, and admin views
-├── routes/             # Web routes (public portfolio & admin CMS)
-├── storage/            # Uploaded project/certificate media & logs
-└── tests/              # Automated test suite
+Content is authored locally through the authenticated `/admin` panel backed by SQLite, while production is served as static files on Netlify. Running `php artisan portfolio:export` renders every public Blade route, copies uploaded media from `storage/app/public/`, and writes `sitemap.xml`, `robots.txt`, `llms.txt`, and `404.html` into `dist/`. Because Netlify publishes only `dist/`, the admin interface and database never leave the local machine.
+
+```mermaid
+flowchart LR
+  A["Admin CMS (/admin)"] --> B["SQLite + storage/"]
+  B --> C["php artisan portfolio:export"]
+  C --> D["dist/ static bundle"]
+  D --> E["GitHub -> Netlify"]
 ```
 
-See [docs/brand/panduan-logo.md](docs/brand/panduan-logo.md) for logo usage and color guidelines.
+## Highlights
+
+| Area | Details |
+|---|---|
+| WebGL & Canvas | Ink/fluid pointer displacement in the Hero section, ambient particle portrait on `/about`, raymarched ASCII SDF hands and fluid shader typography in the footer. |
+| Motion & Theme | Damped inertial wheel scrolling, scroll-driven Figma-style typographic manifesto, animated SVG process path, horizontal stacked project cards, and View Transitions API light/dark switching. |
+| Admin CMS | Authenticated CRUD for portfolio projects and certificates at `/admin`, with GD-based WebP image conversion and resizing on upload. |
+| Static Export & SEO | Single-command export to `dist/` generating all public routes, project case studies, JSON-LD (`Person` and `WebSite`), Open Graph tags, `sitemap.xml`, `robots.txt`, and `llms.txt`. |
+| Security & Caching | Strict Content Security Policy (`script-src 'self'` via external `theme.js` and `loader.js`), 1-year immutable cache headers for `/assets/*` and `/storage/*`, and 301 legacy redirects in `netlify.toml`. |
+
+## Tech Stack
+
+| Layer | Technology |
+|---|---|
+| Backend | Laravel 13, PHP 8.3+ |
+| Database | SQLite |
+| Frontend | Vanilla JavaScript, CSS Custom Properties, WebGL / Canvas 2D |
+| Typography | Bricolage Grotesque, JetBrains Mono |
+| Deployment | Netlify static publish from `dist/` |
+
+## Design Tokens
+
+Core theme variables are defined in `public/assets/style.css`:
+
+| Token | Light | Dark | Role |
+|---|---|---|---|
+| `--paper` | `#f3f0e7` | `#1a1a1a` | Page surface |
+| `--ink` | `#121212` | `#f3f0e7` | Primary text (and dark surface `--surface-dark`) |
+| `--brand` / `--brand-text` | `#3a1fff` | `#8f80ff` | Primary brand accent and active text |
+| `--hot` | `#ff5b2e` | `#ff5b2e` | Highlight accent (`#c2390f` / `#ff8a66` for accessible text) |
+
+For brand monogram rules, clear space, and SVG/favicon variants, see [docs/brand/panduan-logo.md](docs/brand/panduan-logo.md).
+
+## Routes & Structure
+
+| Route | Purpose | Exported |
+|---|---|---|
+| `/` | Home page, featured work, process, and manifesto | Yes |
+| `/work` | All projects with year filters | Yes |
+| `/project/{slug}` | Project case study detail pages | Yes |
+| `/about` | Background, particle portrait, and certificates | Yes |
+| `/contact` | Email, social links, and client-side draft form | Yes |
+| `/imprint`, `/privacy`, `/terms` | Legal notices (301 redirects from `/impressum`, `/datenschutz`, `/agb`) | Yes |
+| `/sitemap.xml` | Generated XML sitemap | Yes |
+| `/admin` | Protected CMS login and CRUD for projects and certificates | Local only |
+
+```text
+├── app/              # Controllers, models, ImageOptimizer service, portfolio:export command
+├── database/         # Migrations, seeders, and local SQLite file (gitignored)
+├── dist/             # Generated static build published by Netlify
+├── docs/brand/       # WF monogram sources, favicons, webmanifest, and brand guide
+├── public/assets/    # Production CSS, JS, fonts, and brand SVGs
+├── resources/views/  # Blade layouts, public pages, and admin views
+├── routes/           # Public and protected admin routes
+├── storage/          # Uploaded project and certificate media
+└── netlify.toml      # Build publish directory, CSP/cache headers, and redirects
+```
 
 ## Local Setup
+
+Requires PHP 8.3+ (with `pdo_sqlite` and `gd` WebP support) and Composer.
 
 ```powershell
 composer install
@@ -42,18 +109,39 @@ php artisan storage:link
 php artisan serve
 ```
 
-Then visit `http://127.0.0.1:8000` in your browser.
+Before running `php artisan migrate --seed`, update `ADMIN_EMAIL` and `ADMIN_PASSWORD` in `.env` so the seeder creates your admin user.
 
-## Publishing Updates to Netlify
+Once the server is running, open `http://127.0.0.1:8000` for the public site and `http://127.0.0.1:8000/admin` for the CMS.
 
-Content is managed locally via `/admin` (never exposed publicly), exported cleanly into `dist/`, and auto-deployed by Netlify from GitHub:
+## Publishing to Netlify
 
-1. Edit projects or certificates locally at `http://127.0.0.1:8000/admin`.
-2. Export the static bundle: `php artisan portfolio:export`.
-3. Commit and push to GitHub: `git add -A && git commit -m "Update portfolio" && git push origin master`.
+1. Edit or add projects and certificates locally at `http://127.0.0.1:8000/admin`.
+2. Regenerate the static bundle into `dist/` (uses `SITE_URL` from `.env`, defaulting to `https://wahid-firnas.my.id`; pass `--url=...` to override):
+   ```powershell
+   php artisan portfolio:export
+   ```
+3. Commit and push to GitHub so Netlify deploys the updated `dist/` directory:
+   ```powershell
+   git add -A
+   git commit -m "Update portfolio"
+   git push origin master
+   ```
 
-## Before Deploying to a PHP Server (Optional)
+<details>
+<summary>Optional: Deploying to a PHP server</summary>
 
 1. Set `APP_ENV=production`, `APP_DEBUG=false`, and your live `APP_URL` in `.env`.
-2. Ensure PHP's `gd` extension (with WebP support) is enabled so newly uploaded images in `/admin` are automatically converted and resized to WebP.
+2. Ensure PHP's `gd` extension (with WebP support) is enabled so uploaded images in `/admin` convert and resize automatically.
 3. Run `php artisan storage:link` and `php artisan config:cache`.
+
+</details>
+
+## Contact & License
+
+- Website: https://wahid-firnas.my.id
+- GitHub: https://github.com/firnassw
+- LinkedIn: https://www.linkedin.com/in/wahid-firnas/
+- Instagram: https://www.instagram.com/firnassw/
+- Email: firnaswahid@gmail.com
+
+Released under the MIT License.

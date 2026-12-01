@@ -34,7 +34,7 @@
   <meta name="twitter:image" content="{{ $ogImage }}">
   <script type="application/ld+json">
   {
-    "@context": "https://schema.org",
+    "@@context": "https://schema.org",
     "@graph": [
       {
         "@type": "Person",
