@@ -11,13 +11,13 @@ use Illuminate\Support\Facades\URL;
 
 class ExportStaticPortfolio extends Command
 {
-    protected $signature = 'portfolio:export {--url= : Production base URL (defaults to SITE_URL or https://wahid-firnas.netlify.app)}';
+    protected $signature = 'portfolio:export {--url= : Production base URL (defaults to SITE_URL or https://wahid-firnas.my.id)}';
 
     protected $description = 'Export all public portfolio pages and media assets into a static dist/ folder for Netlify.';
 
     public function handle(HttpKernel $kernel): int
     {
-        $baseUrl = rtrim((string) ($this->option('url') ?: env('SITE_URL', 'https://wahid-firnas.netlify.app')), '/');
+        $baseUrl = rtrim((string) ($this->option('url') ?: env('SITE_URL', 'https://wahid-firnas.my.id')), '/');
         if ($baseUrl === '') {
             $this->error('Production base URL cannot be empty.');
             return self::FAILURE;
@@ -37,9 +37,9 @@ class ExportStaticPortfolio extends Command
             '/work' => 'work/index.html',
             '/about' => 'about/index.html',
             '/contact' => 'contact/index.html',
-            '/impressum' => 'impressum/index.html',
-            '/datenschutz' => 'datenschutz/index.html',
-            '/agb' => 'agb/index.html',
+            '/imprint' => 'imprint/index.html',
+            '/privacy' => 'privacy/index.html',
+            '/terms' => 'terms/index.html',
             '/sitemap.xml' => 'sitemap.xml',
         ];
 
@@ -87,6 +87,7 @@ class ExportStaticPortfolio extends Command
             'icon-192.png',
             'icon-512.png',
             'site.webmanifest',
+            'llms.txt',
             'googlea56fa69fa6ac1717.html',
         ];
         foreach ($rootPublicFiles as $file) {

@@ -5,17 +5,46 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Get in touch with Wahid Firnas for web development, UI/UX design, or project collaborations.">
   <title>Contact – Wahid Firnas</title>
-  <link rel="canonical" href="https://wahid-firnas.netlify.app/contact">
+  <link rel="canonical" href="https://wahid-firnas.my.id/contact">
   <meta property="og:site_name" content="Wahid Firnas">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Contact – Wahid Firnas">
   <meta property="og:description" content="Get in touch with Wahid Firnas for web development, UI/UX design, or project collaborations.">
-  <meta property="og:url" content="https://wahid-firnas.netlify.app/contact">
-  <meta property="og:image" content="https://wahid-firnas.netlify.app/icon-512.png">
+  <meta property="og:url" content="https://wahid-firnas.my.id/contact">
+  <meta property="og:image" content="https://wahid-firnas.my.id/icon-512.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Contact – Wahid Firnas">
   <meta name="twitter:description" content="Get in touch with Wahid Firnas for web development, UI/UX design, or project collaborations.">
-  <meta name="twitter:image" content="https://wahid-firnas.netlify.app/icon-512.png">
+  <meta name="twitter:image" content="https://wahid-firnas.my.id/icon-512.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": "https://wahid-firnas.my.id#person",
+        "name": "Wahid Firnas",
+        "url": "https://wahid-firnas.my.id",
+        "jobTitle": "Information Systems Student",
+        "description": "Information Systems student in Yogyakarta building thoughtful interfaces, Laravel web applications, and data-informed digital products.",
+        "sameAs": [
+          "https://www.linkedin.com/in/wahid-firnas/",
+          "https://github.com/firnassw",
+          "https://www.instagram.com/firnassw/"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://wahid-firnas.my.id#website",
+        "url": "https://wahid-firnas.my.id",
+        "name": "Wahid Firnas – Portfolio",
+        "description": "Portfolio of Wahid Firnas, an Information Systems student in Yogyakarta building thoughtful interfaces, Laravel web applications, and data-informed digital products.",
+        "inLanguage": "en",
+        "author": { "@id": "https://wahid-firnas.my.id#person" }
+      }
+    ]
+  }
+  </script>
   <link rel="preload" href="/assets/bricolage.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/jbmono.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -23,18 +52,7 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
   <meta name="theme-color" content="#3a1fff">
-  <script>
-    (function () {
-      try {
-        var saved = localStorage.getItem('wf-theme');
-        var theme = saved === 'dark' || saved === 'light'
-          ? saved
-          : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-        document.documentElement.dataset.theme = theme;
-        document.documentElement.style.colorScheme = theme;
-      } catch (e) {}
-    })();
-  </script>
+  <script src="/assets/theme.js"></script>
   <link rel="stylesheet" href="/assets/style.css">
   <script defer src="/assets/site.js"></script>
 </head>
@@ -89,6 +107,7 @@
   </div>
 </section>
 <section class="form-s">
+  <noscript><p style="margin:0 0 18px">This form needs JavaScript to prepare an email draft. You can email Wahid directly instead: <a href="mailto:firnaswahid@gmail.com" style="text-decoration:underline">firnaswahid@gmail.com</a>.</p></noscript>
   <form class="form" id="contact-form" action="#" method="post" novalidate>
     <div class="sentence">
       Hi, I'm <input class="in-name" type="text" name="name" aria-label="Your name" placeholder="your name" autocomplete="name">
@@ -100,7 +119,7 @@
     </div>
     <label class="hp">Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
     <div class="msg"><label class="eyebrow" for="message">Anything else? (optional)</label><textarea id="message" name="message" placeholder="Tell me about your project, your idea, or what you'd like to build …"></textarea></div>
-    <div class="send"><button type="submit">Send inquiry →</button><p>This form prepares a pre-filled email draft in your mail app — no data is stored on this server. See the <a href="/datenschutz" style="text-decoration:underline">Privacy Policy</a>.</p></div>
+    <div class="send"><button type="submit">Send inquiry →</button><p>This form prepares a pre-filled email draft in your mail app — no data is stored on this server. Prefer email directly? Write to <a href="mailto:firnaswahid@gmail.com" style="text-decoration:underline">firnaswahid@gmail.com</a>. See the <a href="/privacy" style="text-decoration:underline">Privacy Policy</a>.</p></div>
     <p class="form__status mono" role="status" aria-live="polite"></p>
   </form>
 </section>
@@ -136,9 +155,9 @@
     <nav aria-label="Legal">
       <p class="foot__label">Legal</p>
       <div class="foot__list">
-        <a href="/impressum">Imprint</a>
-        <a href="/datenschutz">Privacy Policy</a>
-        <a href="/agb">Terms</a>
+        <a href="/imprint">Imprint</a>
+        <a href="/privacy">Privacy Policy</a>
+        <a href="/terms">Terms</a>
       </div>
     </nav>
     <p class="foot__copy"><img class="foot__mark" src="/assets/logo/logo-wahid-white.svg" alt="" width="32" height="32" loading="lazy" decoding="async"><span>© 2026 Wahid Firnas</span></p>

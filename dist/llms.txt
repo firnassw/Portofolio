@@ -1,0 +1,32 @@
+# Wahid Firnas — Portfolio
+
+> Personal portfolio of Wahid Firnas, an Information Systems student in
+> Yogyakarta, Indonesia, exploring UI/UX, Web Development, and Business
+> Analysis. The site presents selected projects, background, certificates,
+> and contact details. No visitor tracking or analytics cookies are used,
+> and the contact form only prepares an email draft on the visitor's device.
+
+## Pages
+
+- [Home](https://wahid-firnas.my.id/): introduction and featured projects.
+- [Work](https://wahid-firnas.my.id/work): all projects with year filters.
+- [About](https://wahid-firnas.my.id/about): background, process, and certificates.
+- [Contact](https://wahid-firnas.my.id/contact): email and social links, plus a contact form that opens a pre-filled email draft.
+- [Imprint](https://wahid-firnas.my.id/imprint)
+- [Privacy Policy](https://wahid-firnas.my.id/privacy)
+- [Terms & Conditions](https://wahid-firnas.my.id/terms)
+
+## Projects
+
+- [Student Command Center](https://wahid-firnas.my.id/project/scc)
+- [Stayo](https://wahid-firnas.my.id/project/stayo)
+- [Lintasa](https://wahid-firnas.my.id/project/lintasa)
+- [Sigap](https://wahid-firnas.my.id/project/sigap)
+- [Asisten Praktikum](https://wahid-firnas.my.id/project/asisten-praktikum)
+
+## Contact
+
+- Email: firnaswahid@gmail.com
+- LinkedIn: https://www.linkedin.com/in/wahid-firnas/
+- GitHub: https://github.com/firnassw
+- Instagram: https://www.instagram.com/firnassw/
