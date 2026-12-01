@@ -32,7 +32,7 @@
   </div>
   <div class="hero__inner">
     <p class="hero__kicker mono"><span>UI/UX &amp; Web Development</span><span>Yogyakarta, Indonesia</span></p>
-    <h1 class="hero__word" aria-label="Wahid Firnas">{!! $heroLetters !!}</h1>
+    <h1 class="hero__word" aria-label="Wahid Firnas — UI/UX &amp; Web Development Portfolio">{!! $heroLetters !!}</h1>
     <div class="hero__meta">
       <p class="hero__claim">Designing human <span class="hero__mark">experiences in code<svg viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"><path d="M4 12C70 6 120 19 180 19S265 8 296 12"/></svg></span></p>
       <p class="mono hero__scroll">Scroll <span aria-hidden="true">↓</span></p>
@@ -88,8 +88,8 @@
         @endphp
         <article class="feat-item" role="listitem" data-feat-item tabindex="0">
           <div class="feat-item__stage" aria-hidden="true">
-            <img class="feat-item__mockup feat-item__mockup--tablet" src="{{ $tabletSrc }}" alt="" loading="lazy" decoding="async">
-            <img class="feat-item__mockup feat-item__mockup--phone" src="{{ $phoneSrc }}" alt="" loading="lazy" decoding="async">
+            <img class="feat-item__mockup feat-item__mockup--tablet" src="{{ $tabletSrc }}" alt="{{ $p->title }} — tablet mockup" loading="lazy" decoding="async">
+            <img class="feat-item__mockup feat-item__mockup--phone" src="{{ $phoneSrc }}" alt="{{ $p->title }} — phone mockup" loading="lazy" decoding="async">
             <div class="feat-badges">
               <span class="feat-badge" style="--i:0;--ox:0;--bg:{{ $badgeColors[0] }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8L20 10.7l-6.1 1.9L12 18.5l-1.9-5.9L4 10.7l6.1-1.9L12 3z"/></svg></span>
               <span class="feat-badge" style="--i:1;--ox:14;--bg:{{ $badgeColors[1] }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span>

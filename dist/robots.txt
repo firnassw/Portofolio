@@ -1,4 +1,4 @@
 User-agent: *
 Disallow: /admin
 
-Sitemap: https://wahid-firnas.netlify.app/sitemap.xml
+Sitemap: https://wahid-firnas.my.id/sitemap.xml

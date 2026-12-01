@@ -12,7 +12,27 @@
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
     Permissions-Policy = "camera=(), microphone=(), geolocation=()"
-    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self'"
+    # script-src no longer needs 'unsafe-inline': the theme and loader scripts
+    # live in /assets/theme.js and /assets/loader.js. style-src keeps
+    # 'unsafe-inline' because the templates use many per-element inline
+    # style attributes (dynamic values); removing it would break the layout.
+    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self'"
+
+# Legacy German legal URLs -> English URLs (301, permanent).
+[[redirects]]
+  from = "/impressum"
+  to = "/imprint"
+  status = 301
+
+[[redirects]]
+  from = "/datenschutz"
+  to = "/privacy"
+  status = 301
+
+[[redirects]]
+  from = "/agb"
+  to = "/terms"
+  status = 301
 
 [[headers]]
   for = "/assets/*"

@@ -5,17 +5,46 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Portfolio of Wahid Firnas, an Information Systems student in Yogyakarta building thoughtful interfaces, Laravel web applications, and data-informed digital products.">
   <title>Wahid Firnas – UI/UX &amp; Web Development Portfolio</title>
-  <link rel="canonical" href="https://wahid-firnas.netlify.app">
+  <link rel="canonical" href="https://wahid-firnas.my.id">
   <meta property="og:site_name" content="Wahid Firnas">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Wahid Firnas – UI/UX &amp; Web Development Portfolio">
   <meta property="og:description" content="Portfolio of Wahid Firnas, an Information Systems student in Yogyakarta building thoughtful interfaces, Laravel web applications, and data-informed digital products.">
-  <meta property="og:url" content="https://wahid-firnas.netlify.app">
-  <meta property="og:image" content="https://wahid-firnas.netlify.app/icon-512.png">
+  <meta property="og:url" content="https://wahid-firnas.my.id">
+  <meta property="og:image" content="https://wahid-firnas.my.id/icon-512.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Wahid Firnas – UI/UX &amp; Web Development Portfolio">
   <meta name="twitter:description" content="Portfolio of Wahid Firnas, an Information Systems student in Yogyakarta building thoughtful interfaces, Laravel web applications, and data-informed digital products.">
-  <meta name="twitter:image" content="https://wahid-firnas.netlify.app/icon-512.png">
+  <meta name="twitter:image" content="https://wahid-firnas.my.id/icon-512.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": "https://wahid-firnas.my.id#person",
+        "name": "Wahid Firnas",
+        "url": "https://wahid-firnas.my.id",
+        "jobTitle": "Information Systems Student",
+        "description": "Information Systems student in Yogyakarta building thoughtful interfaces, Laravel web applications, and data-informed digital products.",
+        "sameAs": [
+          "https://www.linkedin.com/in/wahid-firnas/",
+          "https://github.com/firnassw",
+          "https://www.instagram.com/firnassw/"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://wahid-firnas.my.id#website",
+        "url": "https://wahid-firnas.my.id",
+        "name": "Wahid Firnas – Portfolio",
+        "description": "Portfolio of Wahid Firnas, an Information Systems student in Yogyakarta building thoughtful interfaces, Laravel web applications, and data-informed digital products.",
+        "inLanguage": "en",
+        "author": { "@id": "https://wahid-firnas.my.id#person" }
+      }
+    ]
+  }
+  </script>
   <link rel="preload" href="/assets/bricolage.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/jbmono.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -23,18 +52,7 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
   <meta name="theme-color" content="#3a1fff">
-  <script>
-    (function () {
-      try {
-        var saved = localStorage.getItem('wf-theme');
-        var theme = saved === 'dark' || saved === 'light'
-          ? saved
-          : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-        document.documentElement.dataset.theme = theme;
-        document.documentElement.style.colorScheme = theme;
-      } catch (e) {}
-    })();
-  </script>
+  <script src="/assets/theme.js"></script>
   <link rel="stylesheet" href="/assets/style.css">
   <script defer src="/assets/site.js"></script>
 </head>
@@ -46,48 +64,7 @@
   </div>
   <p class="loader__count mono"><span>0</span>%</p>
 </div>
-<script>
-  (function () {
-    var MIN_TIME = 1.2, FONT_WAIT = 2500, LOAD_WAIT = 6000;
-    var root = document.querySelector('.loader'), fill = root.querySelector('.loader__word--fill'), count = root.querySelector('.loader__count span');
-    document.documentElement.classList.add('is-loading');
-    root.querySelectorAll('.loader__word').forEach(function (word) {
-      var letters = word.textContent.split('');
-      word.innerHTML = letters.map(function (ch, i) { return '<span style="--d:' + Math.abs(i - (letters.length - 1) / 2) + '">' + (ch === ' ' ? '&nbsp;' : ch) + '</span>'; }).join('');
-    });
-    var fontsReady = document.fonts ? Promise.race([
-      Promise.all([document.fonts.load('800 100px "Bricolage Grotesque"', 'wahid firnas'), document.fonts.load('400 14px "JetBrains Mono"', '0%')]),
-      new Promise(function (r) { setTimeout(r, FONT_WAIT); })
-    ]).catch(function () {}) : Promise.resolve();
-    var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    window.sbFilled = fontsReady.then(function () {
-      root.classList.add('is-ready');
-      if (reduced) return;
-      return new Promise(function (done) {
-        var started = performance.now(), loaded = 0.75, reach = function () { loaded = 1; };
-        if (document.readyState === 'complete') reach(); else window.addEventListener('load', reach, { once: true });
-        setTimeout(reach, LOAD_WAIT);
-        var skipped = false, skip = function () { skipped = true; };
-        window.addEventListener('pointerdown', skip, { once: true });
-        window.addEventListener('keydown', skip, { once: true });
-        var progress = 0, step = function () {
-          var elapsed = (performance.now() - started) / 1000;
-          var known = loaded < 1 ? loaded + (0.95 - loaded) * (1 - Math.exp(-elapsed / 5)) : 1;
-          var target = skipped ? known : Math.min(elapsed / MIN_TIME, known);
-          progress = Math.min(target, progress + Math.max((target - progress) * 0.14, 0.008));
-          count.textContent = String(Math.round(progress * 100));
-          fill.style.setProperty('--empty', ((1 - Math.pow(progress, 1.45)) * 100).toFixed(2) + '%');
-          if (progress < 0.999) requestAnimationFrame(step); else {
-            count.textContent = '100';
-            fill.style.setProperty('--empty', '0%');
-            done();
-          }
-        };
-        requestAnimationFrame(step);
-      });
-    });
-  })();
-</script>
+<script src="/assets/loader.js"></script>
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="bar">
@@ -137,7 +114,7 @@
   </div>
   <div class="hero__inner">
     <p class="hero__kicker mono"><span>UI/UX &amp; Web Development</span><span>Yogyakarta, Indonesia</span></p>
-    <h1 class="hero__word" aria-label="Wahid Firnas"><span aria-hidden="true"><span>w</span></span><span aria-hidden="true"><span>a</span></span><span aria-hidden="true"><span>h</span></span><span aria-hidden="true"><span>i</span></span><span aria-hidden="true"><span>d</span></span><br aria-hidden="true"><span class="hero__gap" aria-hidden="true"><span>f</span></span><span aria-hidden="true"><span>i</span></span><span aria-hidden="true"><span>r</span></span><span aria-hidden="true"><span>n</span></span><span aria-hidden="true"><span>a</span></span><span aria-hidden="true"><span>s</span></span></h1>
+    <h1 class="hero__word" aria-label="Wahid Firnas — UI/UX &amp; Web Development Portfolio"><span aria-hidden="true"><span>w</span></span><span aria-hidden="true"><span>a</span></span><span aria-hidden="true"><span>h</span></span><span aria-hidden="true"><span>i</span></span><span aria-hidden="true"><span>d</span></span><br aria-hidden="true"><span class="hero__gap" aria-hidden="true"><span>f</span></span><span aria-hidden="true"><span>i</span></span><span aria-hidden="true"><span>r</span></span><span aria-hidden="true"><span>n</span></span><span aria-hidden="true"><span>a</span></span><span aria-hidden="true"><span>s</span></span></h1>
     <div class="hero__meta">
       <p class="hero__claim">Designing human <span class="hero__mark">experiences in code<svg viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"><path d="M4 12C70 6 120 19 180 19S265 8 296 12"/></svg></span></p>
       <p class="mono hero__scroll">Scroll <span aria-hidden="true">↓</span></p>
@@ -183,8 +160,8 @@
       <div class="feat-row" role="list">
                         <article class="feat-item" role="listitem" data-feat-item tabindex="0">
           <div class="feat-item__stage" aria-hidden="true">
-            <img class="feat-item__mockup feat-item__mockup--tablet" src="/storage/projects/sigap/mockup-tablet-scjvjR.webp" alt="" loading="lazy" decoding="async">
-            <img class="feat-item__mockup feat-item__mockup--phone" src="/storage/projects/sigap/mockup-phone-NGAQ29.webp" alt="" loading="lazy" decoding="async">
+            <img class="feat-item__mockup feat-item__mockup--tablet" src="/storage/projects/sigap/mockup-tablet-scjvjR.webp" alt="Sigap — tablet mockup" loading="lazy" decoding="async">
+            <img class="feat-item__mockup feat-item__mockup--phone" src="/storage/projects/sigap/mockup-phone-NGAQ29.webp" alt="Sigap — phone mockup" loading="lazy" decoding="async">
             <div class="feat-badges">
               <span class="feat-badge" style="--i:0;--ox:0;--bg:#3a1fff"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8L20 10.7l-6.1 1.9L12 18.5l-1.9-5.9L4 10.7l6.1-1.9L12 3z"/></svg></span>
               <span class="feat-badge" style="--i:1;--ox:14;--bg:#ff5b2e"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span>
@@ -206,8 +183,8 @@
         </article>
                         <article class="feat-item" role="listitem" data-feat-item tabindex="0">
           <div class="feat-item__stage" aria-hidden="true">
-            <img class="feat-item__mockup feat-item__mockup--tablet" src="/storage/projects/scc/mockup-tablet-XBJ2gL.webp" alt="" loading="lazy" decoding="async">
-            <img class="feat-item__mockup feat-item__mockup--phone" src="/storage/projects/scc/mockup-phone-SUDuCB.webp" alt="" loading="lazy" decoding="async">
+            <img class="feat-item__mockup feat-item__mockup--tablet" src="/storage/projects/scc/mockup-tablet-XBJ2gL.webp" alt="SCC — tablet mockup" loading="lazy" decoding="async">
+            <img class="feat-item__mockup feat-item__mockup--phone" src="/storage/projects/scc/mockup-phone-SUDuCB.webp" alt="SCC — phone mockup" loading="lazy" decoding="async">
             <div class="feat-badges">
               <span class="feat-badge" style="--i:0;--ox:0;--bg:#3a1fff"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8L20 10.7l-6.1 1.9L12 18.5l-1.9-5.9L4 10.7l6.1-1.9L12 3z"/></svg></span>
               <span class="feat-badge" style="--i:1;--ox:14;--bg:#ff5b2e"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span>
@@ -229,8 +206,8 @@
         </article>
                         <article class="feat-item" role="listitem" data-feat-item tabindex="0">
           <div class="feat-item__stage" aria-hidden="true">
-            <img class="feat-item__mockup feat-item__mockup--tablet" src="/storage/projects/stayo/mockup-tablet-kzlJqv.webp" alt="" loading="lazy" decoding="async">
-            <img class="feat-item__mockup feat-item__mockup--phone" src="/storage/projects/stayo/mockup-phone-x24H45.webp" alt="" loading="lazy" decoding="async">
+            <img class="feat-item__mockup feat-item__mockup--tablet" src="/storage/projects/stayo/mockup-tablet-kzlJqv.webp" alt="Stayo — tablet mockup" loading="lazy" decoding="async">
+            <img class="feat-item__mockup feat-item__mockup--phone" src="/storage/projects/stayo/mockup-phone-x24H45.webp" alt="Stayo — phone mockup" loading="lazy" decoding="async">
             <div class="feat-badges">
               <span class="feat-badge" style="--i:0;--ox:0;--bg:#3a1fff"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8L20 10.7l-6.1 1.9L12 18.5l-1.9-5.9L4 10.7l6.1-1.9L12 3z"/></svg></span>
               <span class="feat-badge" style="--i:1;--ox:14;--bg:#ff5b2e"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span>
@@ -379,9 +356,9 @@
     <nav aria-label="Legal">
       <p class="foot__label">Legal</p>
       <div class="foot__list">
-        <a href="/impressum">Imprint</a>
-        <a href="/datenschutz">Privacy Policy</a>
-        <a href="/agb">Terms</a>
+        <a href="/imprint">Imprint</a>
+        <a href="/privacy">Privacy Policy</a>
+        <a href="/terms">Terms</a>
       </div>
     </nav>
     <p class="foot__copy"><img class="foot__mark" src="/assets/logo/logo-wahid-white.svg" alt="" width="32" height="32" loading="lazy" decoding="async"><span>© 2026 Wahid Firnas</span></p>

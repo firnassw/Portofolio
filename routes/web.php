@@ -13,9 +13,13 @@ Route::get('/project/{slug?}', [PortfolioController::class, 'project'])->name('p
 Route::get('/about', [PortfolioController::class, 'about'])->name('about');
 Route::get('/contact', [PortfolioController::class, 'contact'])->name('contact');
 
-Route::get('/impressum', fn () => app(PortfolioController::class)->legal('impressum'));
-Route::get('/datenschutz', fn () => app(PortfolioController::class)->legal('datenschutz'));
-Route::get('/agb', fn () => app(PortfolioController::class)->legal('agb'));
+Route::get('/imprint', fn () => app(PortfolioController::class)->legal('imprint'));
+Route::get('/privacy', fn () => app(PortfolioController::class)->legal('privacy'));
+Route::get('/terms', fn () => app(PortfolioController::class)->legal('terms'));
+// Legacy German legal URLs (kept as 301 redirects; also redirected in netlify.toml for the static export).
+Route::redirect('/impressum', '/imprint', 301);
+Route::redirect('/datenschutz', '/privacy', 301);
+Route::redirect('/agb', '/terms', 301);
 Route::get('/sitemap.xml', [PortfolioController::class, 'sitemap'])->name('sitemap');
 
 // Admin auth routes
