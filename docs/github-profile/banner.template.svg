@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 520" width="1280" height="520" role="img" aria-labelledby="t d">
+  <title id="t">Wahid Firnas</title>
+  <desc id="d">UI/UX and Web Development. Information Systems student from Yogyakarta, Indonesia. Designing human experiences in code.</desc>
+  <style>
+    {{FONTS}}
+    .sans { font-family: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif; }
+    .mono { font-family: "JetBrains Mono", ui-monospace, Menlo, monospace; font-size: 14px; letter-spacing: .06em; }
+    .word { font-size: 168px; font-weight: 800; letter-spacing: -.045em; fill: #f6f9fc; }
+    .claim { font-size: 40px; font-weight: 500; letter-spacing: -.02em; fill: #f6f9fc; }
+    .mute { fill: #9fb5cc; }
+    .ribbon { stroke: #1f72a5; stroke-width: 2; fill: none; opacity: .55; }
+    .mark { stroke: #eb6eff; stroke-width: 7; fill: none; stroke-linecap: round; stroke-dasharray: 320; stroke-dashoffset: 0; }
+    .sel { fill: none; stroke: #eb6eff; stroke-width: 1.5; }
+    .handle { fill: #08121e; stroke: #eb6eff; stroke-width: 1.5; }
+    @media (prefers-reduced-motion: no-preference) {
+      .mark { animation: draw 1.4s .6s cubic-bezier(.7,0,.2,1) both; }
+      .build { animation: fade .8s .2s ease-out both; }
+    }
+    @keyframes draw { from { stroke-dashoffset: 320; } to { stroke-dashoffset: 0; } }
+    @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+  </style>
+
+  <rect width="1280" height="520" rx="28" fill="#08121e"/>
+  <path class="ribbon" d="M-20 470 C 260 520 470 330 610 330 C 700 330 740 400 700 440 C 660 480 590 440 610 380 C 640 290 900 230 1300 120"/>
+
+  <!-- logo + wordmark, like the site header -->
+  <g transform="translate(56 44) scale(.1875)">{{LOGO}}</g>
+  <text class="sans" x="116" y="77" font-size="24" fill="#f6f9fc"><tspan font-weight="800">wahid</tspan> <tspan font-weight="400">firnas</tspan></text>
+
+  <text class="mono mute" x="1224" y="66" text-anchor="end">UI/UX &amp; WEB DEVELOPMENT</text>
+  <text class="mono mute" x="1224" y="88" text-anchor="end">YOGYAKARTA, INDONESIA</text>
+
+  <!-- the hero word inside a Figma-style selection frame -->
+  <g class="build">
+    <text class="mono" x="56" y="150" fill="#eb6eff"># Hero · Desktop</text>
+    <rect class="sel" x="56" y="164" width="456" height="292"/>
+    <rect class="handle" x="51" y="159" width="10" height="10"/>
+    <rect class="handle" x="507" y="159" width="10" height="10"/>
+    <rect class="handle" x="51" y="451" width="10" height="10"/>
+    <rect class="handle" x="507" y="451" width="10" height="10"/>
+    <rect x="190" y="470" width="188" height="26" rx="6" fill="#eb6eff"/>
+    <text class="mono" x="284" y="488" text-anchor="middle" fill="#08121e">Bricolage · 168 px</text>
+  </g>
+  <text class="sans word" x="66" y="300">wahid</text>
+  <text class="sans word" x="66" y="436">firnas</text>
+
+  <!-- claim + palette, right column -->
+  <g transform="translate(712 0)">
+    <text class="mono mute" x="0" y="292">// INFORMATION SYSTEMS STUDENT</text>
+    <text class="sans claim" x="0" y="350">Designing human</text>
+    <text class="sans claim" x="0" y="400">experiences in code</text>
+    <path class="mark" d="M2 418 C 70 410 120 426 180 426 S 265 412 344 418"/>
+    <circle cx="8" cy="474" r="8" fill="#515d1c" stroke="#b2c95e" stroke-width="1"/>
+    <circle cx="32" cy="474" r="8" fill="#eb6eff"/>
+    <circle cx="56" cy="474" r="8" fill="#1f72a5"/>
+    <text class="mono mute" x="80" y="479">UI/UX · WEB DEV · BUSINESS ANALYSIS</text>
+  </g>
+</svg>

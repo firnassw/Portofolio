@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 260" width="1280" height="260" role="img" aria-labelledby="t">
+  <title id="t">Let's talk. Start a project.</title>
+  <style>
+    {{FONTS}}
+    .sans { font-family: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif; }
+    .marquee { font-size: 112px; font-weight: 800; letter-spacing: -.04em; fill: #f6f9fc; }
+    .star { fill: #eb6eff; font-weight: 400; }
+    .ribbon { stroke: #1f72a5; stroke-width: 2; fill: none; opacity: .55; }
+    @media (prefers-reduced-motion: no-preference) {
+      .track { animation: slide 18s linear infinite; }
+    }
+    @keyframes slide { from { transform: translateX(0); } to { transform: translateX(-{{UNIT}}px); } }
+  </style>
+  <defs><clipPath id="card"><rect width="1280" height="260" rx="28"/></clipPath></defs>
+
+  <g clip-path="url(#card)">
+    <rect width="1280" height="260" fill="#08121e"/>
+    <path class="ribbon" d="M-40 230 C 260 250 420 120 560 120 C 640 120 680 180 640 210 C 600 240 540 200 560 150 C 590 80 860 60 1320 20"/>
+    <g class="track">
+      <text class="sans marquee" x="0" y="170">{{MARQUEE}}</text>
+    </g>
+  </g>
+
+  <!-- the outro button from the site -->
+  <g transform="translate(1110 130)">
+    <circle r="92" fill="#1f72a5"/>
+    <text class="sans" text-anchor="middle" font-size="26" font-weight="700" fill="#f6f9fc"><tspan x="0" y="-8">Start a</tspan><tspan x="0" y="24">project ↗</tspan></text>
+  </g>
+</svg>
