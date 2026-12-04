@@ -9,12 +9,12 @@
   <p>Personal portfolio and local Laravel CMS for Wahid Firnas, an Information Systems student in Yogyakarta focused on UI/UX, web development, and business analysis.</p>
 
   <p>
-    <a href="https://wahid-firnas.my.id"><img src="https://img.shields.io/badge/Live_Site-wahid--firnas.my.id-3a1fff?style=flat-square" alt="Live Site"></a>
-    <img src="https://img.shields.io/badge/Laravel-13-ff5b2e?style=flat-square" alt="Laravel 13">
-    <img src="https://img.shields.io/badge/PHP-8.3+-121212?style=flat-square" alt="PHP 8.3+">
-    <img src="https://img.shields.io/badge/Database-SQLite-121212?style=flat-square" alt="SQLite">
-    <img src="https://img.shields.io/badge/Hosting-Netlify-3a1fff?style=flat-square" alt="Netlify">
-    <img src="https://img.shields.io/badge/License-MIT-121212?style=flat-square" alt="MIT License">
+    <a href="https://wahid-firnas.my.id"><img src="https://img.shields.io/badge/Live_Site-wahid--firnas.my.id-00684a?style=flat-square" alt="Live Site"></a>
+    <img src="https://img.shields.io/badge/Laravel-13-ff9ec4?style=flat-square" alt="Laravel 13">
+    <img src="https://img.shields.io/badge/PHP-8.3+-1d2b25?style=flat-square" alt="PHP 8.3+">
+    <img src="https://img.shields.io/badge/Database-SQLite-1d2b25?style=flat-square" alt="SQLite">
+    <img src="https://img.shields.io/badge/Hosting-Netlify-00684a?style=flat-square" alt="Netlify">
+    <img src="https://img.shields.io/badge/License-MIT-8f7a55?style=flat-square" alt="MIT License">
   </p>
 
   <p>
@@ -64,10 +64,11 @@ Core theme variables are defined in `public/assets/style.css`:
 
 | Token | Light | Dark | Role |
 |---|---|---|---|
-| `--paper` | `#f3f0e7` | `#1a1a1a` | Page surface |
-| `--ink` | `#121212` | `#f3f0e7` | Primary text (and dark surface `--surface-dark`) |
-| `--brand` / `--brand-text` | `#3a1fff` | `#8f80ff` | Primary brand accent and active text |
-| `--hot` | `#ff5b2e` | `#ff5b2e` | Highlight accent (`#c2390f` / `#ff8a66` for accessible text) |
+| `--paper` | `#faf5ec` | `#131d19` | Page surface |
+| `--ink` | `#1d2b25` | `#faf5ec` | Primary text (and dark surface `--surface-dark`) |
+| `--brand` / `--brand-text` | `#00684a` | `#34c797` | Primary brand accent and active text |
+| `--hot` | `#ff9ec4` | `#ff9ec4` | Highlight accent (`#9e2e61` light-mode accessible text) |
+| `--moss` | `#8f7a55` | `#8f7a55` | Secondary warm bronze accent (`#6e5c3e` / `#d1be9c` text) |
 
 For brand monogram rules, clear space, and SVG/favicon variants, see [docs/brand/panduan-logo.md](docs/brand/panduan-logo.md).
 

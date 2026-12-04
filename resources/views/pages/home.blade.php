@@ -27,7 +27,7 @@
   <div class="build" aria-hidden="true">
     <div class="build__frame"><span class="build__name mono"><svg viewBox="0 0 12 12"><path d="M3.5 1v10M8.5 1v10M1 3.5h10M1 8.5h10"></path></svg>Hero · <em>Desktop</em></span></div>
     <div class="build__box"><i data-handle="nw"></i><i data-handle="ne"></i><i data-handle="sw"></i><i data-handle="se"></i><span class="build__size mono">Bricolage · 255 px</span></div>
-    <div class="build__palette"><b style="--c:#2b2b2a"></b><b style="--c:#ff5b2e"></b><b style="--c:#3a1fff"></b></div>
+    <div class="build__palette"><b style="--c:#8f7a55"></b><b style="--c:#00684a"></b><b style="--c:#ff9ec4"></b></div>
     <div class="build__guide"><span class="mono">173</span></div>
   </div>
   <div class="hero__inner">
@@ -40,7 +40,7 @@
   </div>
 </section>
 
-<section class="decide" data-ghosts-stay="" id="decide" style="--key:#121212"><div class="decide__pin">
+<section class="decide" data-ghosts-stay="" id="decide" style="--key:#1d2b25"><div class="decide__pin">
   <header class="decide__head"><p class="eyebrow mono">About me</p><p class="decide__step mono" aria-hidden="true">Decision <b class="decide__num">00</b>/05 <span class="decide__label">Raw draft</span></p></header>
   <div class="decide__canvas">
     <div class="decide__board" style="--board:#ffffff">
@@ -57,7 +57,7 @@
       <div class="decide__field" data-field="spacing"><span>Tracking</span><b data-f="ls">0.0%</b></div>
       <div class="decide__field" data-field="spacing-2"><span>Leading</span><b data-f="lh">150%</b></div>
       <p class="decide__group">Color</p>
-      <div class="decide__field" data-field="colour"><span><i class="decide__swatch"></i>Accent</span><b data-f="col">#121212</b></div>
+      <div class="decide__field" data-field="colour"><span><i class="decide__swatch"></i>Accent</span><b data-f="col">#1d2b25</b></div>
       <p class="decide__group">Details</p>
       <div class="decide__field" data-field="detail"><span>Underline</span><b data-f="det">Off</b></div>
     </aside>
@@ -84,7 +84,7 @@
           $iconSrc = $p->icon ?: (file_exists(public_path(ltrim($iconRel, '/'))) ? $iconRel : $p->image);
           $tabletSrc = $p->mockup_tablet ?: (file_exists(public_path(ltrim($tabletRel, '/'))) ? $tabletRel : $p->image);
           $phoneSrc = $p->mockup_phone ?: (file_exists(public_path(ltrim($phoneRel, '/'))) ? $phoneRel : ($p->hero ?: $p->image));
-          $badgeColors = ['#3a1fff', '#ff5b2e', '#2b2b2a', '#121212'];
+          $badgeColors = ['#00684a', '#8f7a55', '#9e2e61', '#1d2b25'];
         @endphp
         <article class="feat-item" role="listitem" data-feat-item tabindex="0">
           <div class="feat-item__stage" aria-hidden="true">

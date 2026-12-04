@@ -51,7 +51,7 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
-  <meta name="theme-color" content="#3a1fff">
+  <meta name="theme-color" content="#00684a">
   <script src="/assets/theme.js"></script>
   <link rel="stylesheet" href="/assets/style.css">
   <script defer src="/assets/site.js"></script>
@@ -62,35 +62,48 @@
 <header class="bar">
   <a class="bar__logo" href="/" aria-label="Wahid Firnas, Home"><img class="bar__mark" src="/assets/logo/logo-wahid.svg" alt="" width="32" height="32" decoding="async"><span class="bar__word">wahid <span>firnas</span></span></a>
   <div class="bar__actions">
-    <nav class="bar__nav" aria-label="Primary navigation">
-      <i class="bar__blob is-on" aria-hidden="true"></i>
-              <a href="/">Home</a>
-              <a href="/work">Work</a>
-              <a href="/about">About</a>
-              <a href="/contact" aria-current="page" class="is-lit">Contact</a>
-          </nav>
     <button class="bar__theme" type="button" aria-label="Switch to dark mode" aria-pressed="false" title="Toggle theme">
       <svg class="bar__icon bar__icon--moon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M16.2 12.6A6.8 6.8 0 0 1 7.4 3.8a6.8 6.8 0 1 0 8.8 8.8Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
       <svg class="bar__icon bar__icon--sun" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="3.6" stroke="currentColor" stroke-width="1.6"/><path d="M10 2.2v2.1M10 15.7v2.1M2.2 10h2.1M15.7 10h2.1M4.5 4.5l1.5 1.5M14 14l1.5 1.5M15.5 4.5L14 6M6 14l-1.5 1.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
     </button>
-    <button class="bar__toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+    <button class="bar__menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
+      <span class="bar__menu-ico" aria-hidden="true">
+        <svg viewBox="0 0 18 18" fill="none"><path d="M3 5.25h12M3 9h12M3 12.75h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </span>
+      <span class="bar__menu-label">Menu</span>
+    </button>
   </div>
 </header>
 
-<div class="menu" id="menu" inert data-lenis-prevent="">
-  <nav class="menu__nav" aria-label="Mobile navigation">
-          <a href="/" style="--i:0"><span class="menu__word"><span>Home</span></span></a>
-          <a href="/work" style="--i:1"><span class="menu__word"><span>Work</span></span></a>
-          <a href="/about" style="--i:2"><span class="menu__word"><span>About</span></span></a>
-          <a href="/contact" aria-current="page" class="is-lit" style="--i:3"><span class="menu__word"><span>Contact</span></span></a>
-      </nav>
-  <div class="menu__foot mono">
-    <a href="mailto:firnaswahid@gmail.com">firnaswahid@gmail.com</a>
-    <span class="menu__socials">
-      <a href="https://www.linkedin.com/in/wahid-firnas/" target="_blank" rel="noopener">LinkedIn</a>
-      <a href="https://github.com/firnassw" target="_blank" rel="noopener">GitHub</a>
-      <a href="https://www.instagram.com/firnassw/" target="_blank" rel="noopener">Instagram</a>
-    </span>
+<div class="drawer" id="menu" role="dialog" aria-modal="true" aria-label="Site navigation" inert data-lenis-prevent="">
+  <div class="drawer__backdrop" data-drawer-close aria-hidden="true"></div>
+  <div class="drawer__panel">
+    <div class="drawer__head">
+      <span class="drawer__tag">Where to?</span>
+      <button class="drawer__close" type="button" data-drawer-close aria-label="Close menu">
+        <span class="drawer__close-ico" aria-hidden="true">
+          <svg viewBox="0 0 16 16" fill="none"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </span>
+        <span class="drawer__close-label">Close</span>
+      </button>
+    </div>
+
+    <nav class="drawer__nav" aria-label="Primary navigation">
+              <a href="/">Home</a>
+              <a href="/work">Work</a>
+              <a href="/about">About</a>
+              <a href="/contact" aria-current="page" class="is-active">Contact</a>
+            <a href="mailto:firnaswahid@gmail.com">Email</a>
+    </nav>
+
+    <div class="drawer__foot">
+      <span class="drawer__tag drawer__tag--hot">More!</span>
+      <div class="drawer__socials">
+        <a href="https://www.linkedin.com/in/wahid-firnas/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/firnassw" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.instagram.com/firnassw/" target="_blank" rel="noopener">Instagram</a>
+      </div>
+    </div>
   </div>
 </div>
 

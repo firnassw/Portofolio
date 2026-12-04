@@ -67,7 +67,7 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
-  <meta name="theme-color" content="#3a1fff">
+  <meta name="theme-color" content="#00684a">
   <script src="/assets/theme.js"></script>
   <link rel="stylesheet" href="/assets/style.css">
   <script defer src="/assets/site.js"></script>
@@ -88,35 +88,20 @@
 <header class="bar">
   <a class="bar__logo" href="/" aria-label="Wahid Firnas, Home"><img class="bar__mark" src="/assets/logo/logo-wahid.svg" alt="" width="32" height="32" decoding="async"><span class="bar__word">wahid <span>firnas</span></span></a>
   <div class="bar__actions">
-    <nav class="bar__nav" aria-label="Primary navigation">
-      <i class="bar__blob is-on" aria-hidden="true"></i>
-      @foreach($navItems as [$href, $label])
-        <a href="{{ $href }}"@if($activePath === $href) aria-current="page" class="is-lit"@endif>{{ $label }}</a>
-      @endforeach
-    </nav>
     <button class="bar__theme" type="button" aria-label="Switch to dark mode" aria-pressed="false" title="Toggle theme">
       <svg class="bar__icon bar__icon--moon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M16.2 12.6A6.8 6.8 0 0 1 7.4 3.8a6.8 6.8 0 1 0 8.8 8.8Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
       <svg class="bar__icon bar__icon--sun" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="3.6" stroke="currentColor" stroke-width="1.6"/><path d="M10 2.2v2.1M10 15.7v2.1M2.2 10h2.1M15.7 10h2.1M4.5 4.5l1.5 1.5M14 14l1.5 1.5M15.5 4.5L14 6M6 14l-1.5 1.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
     </button>
-    <button class="bar__toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+    <button class="bar__menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
+      <span class="bar__menu-ico" aria-hidden="true">
+        <svg viewBox="0 0 18 18" fill="none"><path d="M3 5.25h12M3 9h12M3 12.75h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </span>
+      <span class="bar__menu-label">Menu</span>
+    </button>
   </div>
 </header>
 
-<div class="menu" id="menu" inert data-lenis-prevent="">
-  <nav class="menu__nav" aria-label="Mobile navigation">
-    @foreach($navItems as $i => [$href, $label])
-      <a href="{{ $href }}"@if($activePath === $href) aria-current="page" class="is-lit"@endif style="--i:{{ $i }}"><span class="menu__word"><span>{{ $label }}</span></span></a>
-    @endforeach
-  </nav>
-  <div class="menu__foot mono">
-    <a href="mailto:firnaswahid@gmail.com">firnaswahid@gmail.com</a>
-    <span class="menu__socials">
-      <a href="https://www.linkedin.com/in/wahid-firnas/" target="_blank" rel="noopener">LinkedIn</a>
-      <a href="https://github.com/firnassw" target="_blank" rel="noopener">GitHub</a>
-      <a href="https://www.instagram.com/firnassw/" target="_blank" rel="noopener">Instagram</a>
-    </span>
-  </div>
-</div>
+@include('components.nav-drawer', ['navItems' => $navItems, 'activePath' => $activePath])
 
 <main id="main">
   @yield('content')

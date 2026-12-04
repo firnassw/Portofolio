@@ -51,7 +51,7 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
-  <meta name="theme-color" content="#3a1fff">
+  <meta name="theme-color" content="#00684a">
   <script src="/assets/theme.js"></script>
   <link rel="stylesheet" href="/assets/style.css">
   <script defer src="/assets/site.js"></script>
@@ -70,35 +70,48 @@
 <header class="bar">
   <a class="bar__logo" href="/" aria-label="Wahid Firnas, Home"><img class="bar__mark" src="/assets/logo/logo-wahid.svg" alt="" width="32" height="32" decoding="async"><span class="bar__word">wahid <span>firnas</span></span></a>
   <div class="bar__actions">
-    <nav class="bar__nav" aria-label="Primary navigation">
-      <i class="bar__blob is-on" aria-hidden="true"></i>
-              <a href="/" aria-current="page" class="is-lit">Home</a>
-              <a href="/work">Work</a>
-              <a href="/about">About</a>
-              <a href="/contact">Contact</a>
-          </nav>
     <button class="bar__theme" type="button" aria-label="Switch to dark mode" aria-pressed="false" title="Toggle theme">
       <svg class="bar__icon bar__icon--moon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M16.2 12.6A6.8 6.8 0 0 1 7.4 3.8a6.8 6.8 0 1 0 8.8 8.8Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
       <svg class="bar__icon bar__icon--sun" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="3.6" stroke="currentColor" stroke-width="1.6"/><path d="M10 2.2v2.1M10 15.7v2.1M2.2 10h2.1M15.7 10h2.1M4.5 4.5l1.5 1.5M14 14l1.5 1.5M15.5 4.5L14 6M6 14l-1.5 1.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
     </button>
-    <button class="bar__toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+    <button class="bar__menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
+      <span class="bar__menu-ico" aria-hidden="true">
+        <svg viewBox="0 0 18 18" fill="none"><path d="M3 5.25h12M3 9h12M3 12.75h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </span>
+      <span class="bar__menu-label">Menu</span>
+    </button>
   </div>
 </header>
 
-<div class="menu" id="menu" inert data-lenis-prevent="">
-  <nav class="menu__nav" aria-label="Mobile navigation">
-          <a href="/" aria-current="page" class="is-lit" style="--i:0"><span class="menu__word"><span>Home</span></span></a>
-          <a href="/work" style="--i:1"><span class="menu__word"><span>Work</span></span></a>
-          <a href="/about" style="--i:2"><span class="menu__word"><span>About</span></span></a>
-          <a href="/contact" style="--i:3"><span class="menu__word"><span>Contact</span></span></a>
-      </nav>
-  <div class="menu__foot mono">
-    <a href="mailto:firnaswahid@gmail.com">firnaswahid@gmail.com</a>
-    <span class="menu__socials">
-      <a href="https://www.linkedin.com/in/wahid-firnas/" target="_blank" rel="noopener">LinkedIn</a>
-      <a href="https://github.com/firnassw" target="_blank" rel="noopener">GitHub</a>
-      <a href="https://www.instagram.com/firnassw/" target="_blank" rel="noopener">Instagram</a>
-    </span>
+<div class="drawer" id="menu" role="dialog" aria-modal="true" aria-label="Site navigation" inert data-lenis-prevent="">
+  <div class="drawer__backdrop" data-drawer-close aria-hidden="true"></div>
+  <div class="drawer__panel">
+    <div class="drawer__head">
+      <span class="drawer__tag">Where to?</span>
+      <button class="drawer__close" type="button" data-drawer-close aria-label="Close menu">
+        <span class="drawer__close-ico" aria-hidden="true">
+          <svg viewBox="0 0 16 16" fill="none"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </span>
+        <span class="drawer__close-label">Close</span>
+      </button>
+    </div>
+
+    <nav class="drawer__nav" aria-label="Primary navigation">
+              <a href="/" aria-current="page" class="is-active">Home</a>
+              <a href="/work">Work</a>
+              <a href="/about">About</a>
+              <a href="/contact">Contact</a>
+            <a href="mailto:firnaswahid@gmail.com">Email</a>
+    </nav>
+
+    <div class="drawer__foot">
+      <span class="drawer__tag drawer__tag--hot">More!</span>
+      <div class="drawer__socials">
+        <a href="https://www.linkedin.com/in/wahid-firnas/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/firnassw" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.instagram.com/firnassw/" target="_blank" rel="noopener">Instagram</a>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -109,7 +122,7 @@
   <div class="build" aria-hidden="true">
     <div class="build__frame"><span class="build__name mono"><svg viewBox="0 0 12 12"><path d="M3.5 1v10M8.5 1v10M1 3.5h10M1 8.5h10"></path></svg>Hero · <em>Desktop</em></span></div>
     <div class="build__box"><i data-handle="nw"></i><i data-handle="ne"></i><i data-handle="sw"></i><i data-handle="se"></i><span class="build__size mono">Bricolage · 255 px</span></div>
-    <div class="build__palette"><b style="--c:#2b2b2a"></b><b style="--c:#ff5b2e"></b><b style="--c:#3a1fff"></b></div>
+    <div class="build__palette"><b style="--c:#8f7a55"></b><b style="--c:#00684a"></b><b style="--c:#ff9ec4"></b></div>
     <div class="build__guide"><span class="mono">173</span></div>
   </div>
   <div class="hero__inner">
@@ -122,7 +135,7 @@
   </div>
 </section>
 
-<section class="decide" data-ghosts-stay="" id="decide" style="--key:#121212"><div class="decide__pin">
+<section class="decide" data-ghosts-stay="" id="decide" style="--key:#1d2b25"><div class="decide__pin">
   <header class="decide__head"><p class="eyebrow mono">About me</p><p class="decide__step mono" aria-hidden="true">Decision <b class="decide__num">00</b>/05 <span class="decide__label">Raw draft</span></p></header>
   <div class="decide__canvas">
     <div class="decide__board" style="--board:#ffffff">
@@ -139,7 +152,7 @@
       <div class="decide__field" data-field="spacing"><span>Tracking</span><b data-f="ls">0.0%</b></div>
       <div class="decide__field" data-field="spacing-2"><span>Leading</span><b data-f="lh">150%</b></div>
       <p class="decide__group">Color</p>
-      <div class="decide__field" data-field="colour"><span><i class="decide__swatch"></i>Accent</span><b data-f="col">#121212</b></div>
+      <div class="decide__field" data-field="colour"><span><i class="decide__swatch"></i>Accent</span><b data-f="col">#1d2b25</b></div>
       <p class="decide__group">Details</p>
       <div class="decide__field" data-field="detail"><span>Underline</span><b data-f="det">Off</b></div>
     </aside>
@@ -163,10 +176,10 @@
             <img class="feat-item__mockup feat-item__mockup--tablet" src="/storage/projects/sigap/mockup-tablet-scjvjR.webp" alt="Sigap — tablet mockup" loading="lazy" decoding="async">
             <img class="feat-item__mockup feat-item__mockup--phone" src="/storage/projects/sigap/mockup-phone-NGAQ29.webp" alt="Sigap — phone mockup" loading="lazy" decoding="async">
             <div class="feat-badges">
-              <span class="feat-badge" style="--i:0;--ox:0;--bg:#3a1fff"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8L20 10.7l-6.1 1.9L12 18.5l-1.9-5.9L4 10.7l6.1-1.9L12 3z"/></svg></span>
-              <span class="feat-badge" style="--i:1;--ox:14;--bg:#ff5b2e"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span>
-              <span class="feat-badge" style="--i:2;--ox:10;--bg:#2b2b2a"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span>
-              <span class="feat-badge" style="--i:3;--ox:-4;--bg:#121212"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>
+              <span class="feat-badge" style="--i:0;--ox:0;--bg:#00684a"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8L20 10.7l-6.1 1.9L12 18.5l-1.9-5.9L4 10.7l6.1-1.9L12 3z"/></svg></span>
+              <span class="feat-badge" style="--i:1;--ox:14;--bg:#8f7a55"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span>
+              <span class="feat-badge" style="--i:2;--ox:10;--bg:#9e2e61"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span>
+              <span class="feat-badge" style="--i:3;--ox:-4;--bg:#1d2b25"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>
             </div>
           </div>
           <div class="feat-item__fg">
@@ -186,10 +199,10 @@
             <img class="feat-item__mockup feat-item__mockup--tablet" src="/storage/projects/scc/mockup-tablet-XBJ2gL.webp" alt="SCC — tablet mockup" loading="lazy" decoding="async">
             <img class="feat-item__mockup feat-item__mockup--phone" src="/storage/projects/scc/mockup-phone-SUDuCB.webp" alt="SCC — phone mockup" loading="lazy" decoding="async">
             <div class="feat-badges">
-              <span class="feat-badge" style="--i:0;--ox:0;--bg:#3a1fff"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8L20 10.7l-6.1 1.9L12 18.5l-1.9-5.9L4 10.7l6.1-1.9L12 3z"/></svg></span>
-              <span class="feat-badge" style="--i:1;--ox:14;--bg:#ff5b2e"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span>
-              <span class="feat-badge" style="--i:2;--ox:10;--bg:#2b2b2a"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span>
-              <span class="feat-badge" style="--i:3;--ox:-4;--bg:#121212"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>
+              <span class="feat-badge" style="--i:0;--ox:0;--bg:#00684a"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8L20 10.7l-6.1 1.9L12 18.5l-1.9-5.9L4 10.7l6.1-1.9L12 3z"/></svg></span>
+              <span class="feat-badge" style="--i:1;--ox:14;--bg:#8f7a55"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span>
+              <span class="feat-badge" style="--i:2;--ox:10;--bg:#9e2e61"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span>
+              <span class="feat-badge" style="--i:3;--ox:-4;--bg:#1d2b25"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>
             </div>
           </div>
           <div class="feat-item__fg">
@@ -209,10 +222,10 @@
             <img class="feat-item__mockup feat-item__mockup--tablet" src="/storage/projects/stayo/mockup-tablet-kzlJqv.webp" alt="Stayo — tablet mockup" loading="lazy" decoding="async">
             <img class="feat-item__mockup feat-item__mockup--phone" src="/storage/projects/stayo/mockup-phone-x24H45.webp" alt="Stayo — phone mockup" loading="lazy" decoding="async">
             <div class="feat-badges">
-              <span class="feat-badge" style="--i:0;--ox:0;--bg:#3a1fff"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8L20 10.7l-6.1 1.9L12 18.5l-1.9-5.9L4 10.7l6.1-1.9L12 3z"/></svg></span>
-              <span class="feat-badge" style="--i:1;--ox:14;--bg:#ff5b2e"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span>
-              <span class="feat-badge" style="--i:2;--ox:10;--bg:#2b2b2a"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span>
-              <span class="feat-badge" style="--i:3;--ox:-4;--bg:#121212"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>
+              <span class="feat-badge" style="--i:0;--ox:0;--bg:#00684a"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8L20 10.7l-6.1 1.9L12 18.5l-1.9-5.9L4 10.7l6.1-1.9L12 3z"/></svg></span>
+              <span class="feat-badge" style="--i:1;--ox:14;--bg:#8f7a55"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span>
+              <span class="feat-badge" style="--i:2;--ox:10;--bg:#9e2e61"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span>
+              <span class="feat-badge" style="--i:3;--ox:-4;--bg:#1d2b25"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>
             </div>
           </div>
           <div class="feat-item__fg">
