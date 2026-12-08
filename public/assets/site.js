@@ -2021,11 +2021,89 @@ document.fonts?.ready.then(() => {
 });
 
 /* --- Footer WebGL visual effects (FooterCodeHands + FooterFluidField + sticky over-scroll) --- */
-const HAND_SOURCE_TEXT = `// FooterCodeHands — raymarched ASCII SDF hands
+const HAND_SOURCE_TEXT = `// FooterCodeHands - raymarched ASCII SDF hands
+export class FooterCodeHands {
+  private renderer;
+  private quad;
+  private shapeMaterial;
+  private typeMaterial;
+  private shapeTarget;
+  private glyphCanvas;
+  private glyphs;
+  private letters;
+  private cell = { x: 0, y: 0 };
+  private grid = { x: 1, y: 1 };
+  private reach = 0;
+  private near = 0;
+  constructor(host) {
+    this.renderer = { domElement: host, antialias: false, alpha: true };
+    const box = host.getBoundingClientRect();
+    const pixels = Math.min(window.devicePixelRatio || 1, 2);
+    const small = box.width < 760;
+    const scale = Math.round(box.height * pixels);
+    const rows = Math.ceil((box.height * pixels) / Math.max(1, this.cell.y));
+    const columns = Math.ceil((box.width * pixels) / Math.max(1, this.cell.x));
+    this.typeMaterial = {
+      uniforms: {
+        shape: { value: this.shapeTarget },
+        letters: { value: this.letters },
+        glyphs: { value: this.glyphs },
+        grid: { value: [columns, rows] },
+        cell: { value: [this.cell.x, this.cell.y] },
+        view: { value: [1, 1] },
+        pointer: { value: [0, 0, 0] },
+        shadow: { value: srgb(0x00684a) },
+        colour: { value: srgb(0x34c797) },
+        paper: { value: srgb(0xfaf5ec) },
+        hot: { value: srgb(0xff9ec4) },
+        accent: { value: srgb(0x8f7a55) },
+        ink: { value: srgb(0x1d2b25) },
+      },
+      vertexShader: vertex,
+      fragmentShader: shader,
+    };
+    this.resize();
+    document.fonts?.ready.then(() => this.drawGlyphs());
+  }
+  private drawGlyphs() {
+    const { x, y } = this.cell;
+    if (!x || !y) return;
+    this.glyphCanvas.width = x * 16;
+    this.glyphCanvas.height = y * 6;
+    const ctx = this.glyphCanvas.getContext("2d");
+    ctx.font = "600 " + Math.round(y * 0.84) + "px monospace";
+  }
+  pose(t, breath) {
+    const away = (1 - this.reach) * 5; // The one on the left hangs limp until scroll settles
+    const { capsuleA, capsuleB } = this.shapeMaterial.uniforms;
+    const right = handCapsules({
+      drop: -0.3 + breath(0.7, 0) * 0.025,
+      slope: 0.26,
+      tilt: 0.55,
+      curl: [0.24 + breath(0.9, 0) * 0.02, 0.46 + breath(0.9, 1) * 0.02, 0.58 + breath(0.9, 2) * 0.02, 0.68],
+      tip: [-0.12 - away, -0.58 + breath(0.7, 0) * 0.02],
+    });
+    const left = handCapsules({
+      drop: -0.08 + breath(0.6, 2) * 0.02,
+      slope: 0.04,
+      tilt: 0.55,
+      curl: [0.02 + breath(0.8, 3) * 0.015, 0.62 + breath(0.8, 4) * 0.02, 0.8 + breath(0.8, 5) * 0.02, 0.9],
+      tip: [-0.12 - away, -0.42 + breath(0.6, 2) * 0.02],
+    });
+    return [right, left].map(([a, ra, b, rb]) => ({ axis: unit(cross(a, b)), along: dot(a, b), r: mix(ra, rb, 0.5) }));
+  }
+  render(delta) {
+    const smooth = 1 - Math.pow(0.001, delta / 0.5);
+    this.quad.material = this.typeMaterial;
+    this.renderer.setRenderTarget(null);
+    const type = this.typeMaterial.uniforms;
+    const changed = (type.cell.value[0] !== this.cell.x || type.cell.value[1] !== this.cell.y);
+    if (changed) this.drawGlyphs();
+  }
+}
 precision highp float;
 uniform vec4 capsuleA[42];
 uniform vec4 capsuleB[42];
-uniform vec2 view;
 float capsule(vec3 p, vec4 a, vec4 b) {
   vec3 pa = p - a.xyz, ba = b.xyz - a.xyz;
   float h = clamp(dot(pa, ba) / dot(ba, ba), 0.0, 1.0);
@@ -2035,9 +2113,9 @@ float smoothUnion(float a, float b, float k) {
   float h = max(k - abs(a - b), 0.0) / k;
   return min(a, b) - h * h * k * 0.25;
 }
-float scene(vec3 p) {
-  float palm = smoothUnion(capsuleA[0], capsuleB[0], 0.2);
-  return smoothUnion(palm, fingers, 0.09);
+vec3 normalAt(vec3 p) {
+  vec2 e = vec2(0.012, -0.012);
+  return normalize(e.xyy * scene(p + e.xyy) + e.yyx * scene(p + e.yyx) + e.yxy * scene(p + e.yxy) + e.xxx * scene(p + e.xxx));
 }`.replace(/[^!-~]/g, "");
 
 const HAND_FINGERS = [
@@ -2246,6 +2324,7 @@ class FooterCodeHands {
         uniform vec2 letterGrid;
         uniform float roll;
         uniform vec3 pointer;
+        uniform vec3 shadow;
         uniform vec3 colour;
         uniform vec3 paper;
         uniform vec3 hot;
@@ -2263,9 +2342,13 @@ class FooterCodeHands {
           vec2 place = vec2(mod(letter, glyphGrid.x), floor(letter / glyphGrid.x));
           vec2 inside = fract(at);
           float ink = texture(glyphs, (place + vec2(inside.x, 1.0 - inside.y)) / glyphGrid).a;
-          float near = pointer.z * (1.0 - smoothstep(0.0, 1.0, distance((id + 0.5) * cell, pointer.xy) / (grid.y * cell.y * 0.3)));
-          float alpha = ink * max(step(0.18, lit.r) * (0.65 + 0.35 * smoothstep(0.2, 0.7, lit.r)), near);
-          fragColor = vec4(mix(colour, hot, step(0.5, near)) * alpha, alpha);
+          float near = pointer.z * (1.0 - smoothstep(0.0, 1.0, distance((id + 0.5) * cell, pointer.xy) / (grid.y * cell.y * 0.32)));
+          float shade = smoothstep(0.10, 0.95, lit.r);
+          float alpha = ink * max(mix(0.09, 1.0, pow(shade, 1.15)), near * 0.95);
+          vec3 baseCol = mix(shadow, colour, smoothstep(0.08, 0.65, lit.r));
+          vec3 litCol = mix(baseCol, paper, smoothstep(0.68, 0.98, lit.r) * 0.6);
+          vec3 finalCol = mix(litCol, hot, smoothstep(0.32, 0.78, near));
+          fragColor = vec4(finalCol * alpha, alpha);
         }`
       );
 
@@ -2317,7 +2400,7 @@ class FooterCodeHands {
     if (!w || !h) return;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const mobile = w < 760;
-    const cell = { x: Math.max(4, Math.round(5 * dpr)), y: Math.max(6, Math.round(8 * dpr)) };
+    const cell = { x: Math.max(5, Math.round((mobile ? 5.5 : 7.5) * dpr)), y: Math.max(8, Math.round((mobile ? 9 : 12.5) * dpr)) };
     const cellChanged = cell.x !== this.cell.x || cell.y !== this.cell.y;
     this.cell = cell;
 
@@ -2344,7 +2427,7 @@ class FooterCodeHands {
     this.glyphCanvas.height = ch * 6;
     const ctx = this.glyphCanvas.getContext("2d");
     ctx.clearRect(0, 0, this.glyphCanvas.width, this.glyphCanvas.height);
-    ctx.font = `700 ${Math.round(ch * 0.92)}px "JetBrains Mono", ui-monospace, Menlo, monospace`;
+    ctx.font = `600 ${Math.round(ch * 0.84)}px "JetBrains Mono", ui-monospace, Menlo, monospace`;
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
     ctx.fillStyle = "#fff";
@@ -2438,9 +2521,10 @@ class FooterCodeHands {
       gl.uniform2f(u.letterGrid, 256, 128);
       gl.uniform1f(u.roll, Math.floor(this.time * 2));
       gl.uniform3f(u.pointer, this.ptr.x, this.ptr.y, this.near);
-      gl.uniform3f(u.colour, 107 / 255, 85 / 255, 255 / 255);
-      gl.uniform3f(u.paper, 243 / 255, 240 / 255, 231 / 255);
-      gl.uniform3f(u.hot, 255 / 255, 91 / 255, 46 / 255);
+      gl.uniform3f(u.shadow, 0 / 255, 104 / 255, 74 / 255);
+      gl.uniform3f(u.colour, 52 / 255, 199 / 255, 151 / 255);
+      gl.uniform3f(u.paper, 250 / 255, 245 / 255, 236 / 255);
+      gl.uniform3f(u.hot, 255 / 255, 158 / 255, 196 / 255);
     });
     gl.disable(gl.BLEND);
   }
