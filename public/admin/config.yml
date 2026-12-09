@@ -12,6 +12,7 @@ public_folder: "/storage/uploads"
 
 site_url: "https://wahid-firnas.my.id"
 display_url: "https://wahid-firnas.my.id"
+logo_url: "/favicon.svg"
 
 collections:
   - name: "projects"
@@ -21,7 +22,8 @@ collections:
     create: true
     slug: "{{slug}}"
     identifier_field: "title"
-    summary: "{{title}} ({{year}})"
+    summary: "{{title}} ({{fields.year}})"
+    thumbnail: "image"
     fields:
       - { label: "Title", name: "title", widget: "string", required: true }
       - { label: "Year", name: "year", widget: "number", value_type: "int", default: 2026 }
@@ -59,7 +61,8 @@ collections:
     create: true
     slug: "{{slug}}"
     identifier_field: "title"
-    summary: "{{title}} — {{issuer}} ({{year}})"
+    summary: "{{title}} — {{issuer}} ({{fields.year}})"
+    thumbnail: "image"
     fields:
       - { label: "Title", name: "title", widget: "string", required: true }
       - { label: "Issuer", name: "issuer", widget: "string", required: true }
