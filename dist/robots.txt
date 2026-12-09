@@ -1,4 +1,0 @@
-User-agent: *
-Disallow: /admin
-
-Sitemap: https://wahid-firnas.my.id/sitemap.xml

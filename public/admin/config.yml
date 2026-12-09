@@ -1,0 +1,66 @@
+backend:
+  name: git-gateway
+  branch: master
+
+local_backend: true
+
+media_folder: "public/storage/uploads"
+public_folder: "/storage/uploads"
+
+site_url: "https://wahid-firnas.my.id"
+display_url: "https://wahid-firnas.my.id"
+
+collections:
+  - name: "projects"
+    label: "Projects"
+    label_singular: "Project"
+    folder: "src/content/projects"
+    create: true
+    slug: "{{slug}}"
+    identifier_field: "title"
+    summary: "{{title}} ({{year}})"
+    fields:
+      - { label: "Title", name: "title", widget: "string", required: true }
+      - { label: "Year", name: "year", widget: "number", value_type: "int", default: 2026 }
+      - { label: "Featured on Home", name: "featured", widget: "boolean", default: false }
+      - { label: "Hide Gallery (Maintained)", name: "maintained", widget: "boolean", default: false }
+      - { label: "Sort Order (Work / Detail)", name: "sort_order", widget: "number", value_type: "int", default: 10 }
+      - { label: "Latest Order (Home List, Higher = Newer)", name: "published_order", widget: "number", value_type: "int", default: 10 }
+      - { label: "Tools & Tech", name: "tools", widget: "list", default: [] }
+      - { label: "Services", name: "services", widget: "list", default: [] }
+      - { label: "Fallback Background", name: "bg", widget: "string", default: "linear-gradient(135deg,#1d242b,#3b4552 55%,#12161a)", required: false }
+      - { label: "Thumbnail Image", name: "image", widget: "image", required: true }
+      - { label: "Hero Image (Optional)", name: "hero", widget: "image", required: false }
+      - { label: "Featured Card Icon (Optional)", name: "icon", widget: "image", required: false }
+      - { label: "Featured Tablet Mockup (Optional)", name: "mockup_tablet", widget: "image", required: false }
+      - { label: "Featured Phone Mockup (Optional)", name: "mockup_phone", widget: "image", required: false }
+      - label: "Gallery Screenshots"
+        name: "gallery"
+        widget: "list"
+        required: false
+        field: { label: "Image", name: "image", widget: "image" }
+      - { label: "Live Website URL", name: "url", widget: "string", required: false }
+      - { label: "Intro Summary", name: "intro", widget: "text", required: true }
+      - label: "Case Study Story"
+        name: "story"
+        widget: "list"
+        required: false
+        fields:
+          - { label: "Section Title", name: "title", widget: "string" }
+          - { label: "Section Text", name: "text", widget: "text" }
+
+  - name: "certificates"
+    label: "Certificates"
+    label_singular: "Certificate"
+    folder: "src/content/certificates"
+    create: true
+    slug: "{{slug}}"
+    identifier_field: "title"
+    summary: "{{title}} — {{issuer}} ({{year}})"
+    fields:
+      - { label: "Title", name: "title", widget: "string", required: true }
+      - { label: "Issuer", name: "issuer", widget: "string", required: true }
+      - { label: "Year", name: "year", widget: "number", value_type: "int", default: 2026 }
+      - { label: "Certificate Image", name: "image", widget: "image", required: true }
+      - { label: "Credential Verification URL", name: "credential_url", widget: "string", required: false }
+      - { label: "Sort Order", name: "sort_order", widget: "number", value_type: "int", default: 10 }

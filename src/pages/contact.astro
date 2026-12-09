@@ -1,0 +1,217 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const projectTypes = [
+  "UI/UX Design",
+  "Web Development",
+  "Full-Stack App",
+  "Collaboration",
+  "Something else",
+];
+
+const directoryLinks = [
+  {
+    context: "Career & network",
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/in/wahid-firnas/",
+  },
+  {
+    context: "Code & builds",
+    label: "GitHub",
+    href: "https://github.com/firnassw",
+  },
+  {
+    context: "Visual & daily",
+    label: "Instagram",
+    href: "https://www.instagram.com/firnassw/",
+  },
+];
+---
+
+<BaseLayout
+  activePath="/contact"
+  title="Contact – Wahid Firnas"
+  description="Get in touch with Wahid Firnas for web development, UI/UX design, or project collaborations."
+  withOutro={false}
+>
+  <section class="contact-page" id="top">
+    <header class="contact-top">
+      <div class="contact-top__bar">
+        <p class="eyebrow mono">Contact</p>
+        <span class="contact-avail mono">
+          <i aria-hidden="true"></i>Open for projects &amp; collaborations
+        </span>
+      </div>
+      <h1 class="contact-title">
+        Let’s build <em>something</em><br />good together.
+      </h1>
+    </header>
+
+    <div class="contact-grid">
+      <aside class="contact-rail" aria-label="Direct contact details">
+        <div class="tz-card">
+          <div class="tz-card__head">
+            <span class="tz-card__label mono" data-tz-label>Time in Yogyakarta · WIB</span>
+            <div class="tz-toggle" role="group" aria-label="Timezone display">
+              <button type="button" class="is-active" data-tz-mode="local" aria-pressed="true">
+                Yogyakarta
+              </button>
+              <button type="button" data-tz-mode="visitor" aria-pressed="false">
+                Your time
+              </button>
+            </div>
+          </div>
+          <p class="tz-card__clock" data-tz-clock>--:--</p>
+          <p class="tz-card__status" data-tz-status>Checking availability in Yogyakarta…</p>
+          <p class="tz-card__offset mono" data-tz-offset>Asia/Jakarta · UTC+7</p>
+        </div>
+
+        <div class="direct-mail">
+          <p class="contact-sub mono">Direct email</p>
+          <div class="direct-mail__row">
+            <a class="direct-mail__addr" href="mailto:firnaswahid@gmail.com">
+              firnaswahid@gmail.com
+            </a>
+            <button
+              type="button"
+              class="copy-btn mono"
+              data-copy-email="firnaswahid@gmail.com"
+            >
+              Copy
+            </button>
+            <span class="sr-only" aria-live="polite" data-copy-status></span>
+          </div>
+        </div>
+
+        <ul class="contact-dir">
+          {
+            directoryLinks.map((item) => (
+              <li>
+                <span class="contact-dir__ctx mono">{item.context}</span>
+                <a class="contact-dir__link" href={item.href} target="_blank" rel="noopener">
+                  <span>{item.label}</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              </li>
+            ))
+          }
+          <li>
+            <span class="contact-dir__ctx mono">Based in</span>
+            <span class="contact-dir__val">Yogyakarta, Indonesia</span>
+          </li>
+        </ul>
+      </aside>
+
+      <div class="contact-card">
+        <noscript>
+          <p class="contact-noscript">
+            This form needs JavaScript to prepare an email draft. You can email Wahid directly at
+            <a href="mailto:firnaswahid@gmail.com">firnaswahid@gmail.com</a>.
+          </p>
+        </noscript>
+
+        <form class="cform" id="contact-form" action="#" method="post" novalidate>
+          <div class="cform__head">
+            <p class="contact-sub mono">Project brief</p>
+            <p class="cform__lede">
+              Tell me a little about what you’re building — no pitch deck required.
+            </p>
+          </div>
+
+          <fieldset class="cpills">
+            <legend class="cpills__label mono">What are we building?</legend>
+            <div class="cpills__list">
+              {
+                projectTypes.map((opt) => (
+                  <label class="cpill">
+                    <input type="radio" name="type" value={opt} />
+                    <span>{opt}</span>
+                  </label>
+                ))
+              }
+            </div>
+          </fieldset>
+
+          <div class="cfield-grid">
+            <div class="cfield">
+              <label class="cfield__label mono" for="c-name">Your name *</label>
+              <input
+                class="cfield__input"
+                id="c-name"
+                type="text"
+                name="name"
+                placeholder="Wahid / Jane Doe"
+                autocomplete="name"
+              />
+            </div>
+
+            <div class="cfield">
+              <label class="cfield__label mono" for="c-email">Email address *</label>
+              <input
+                class="cfield__input"
+                id="c-email"
+                type="email"
+                name="email"
+                placeholder="you@domain.com"
+                autocomplete="email"
+              />
+            </div>
+
+            <div class="cfield">
+              <label class="cfield__label mono" for="c-company">Company / Organization</label>
+              <input
+                class="cfield__input"
+                id="c-company"
+                type="text"
+                name="company"
+                placeholder="Optional"
+                autocomplete="organization"
+              />
+            </div>
+
+            <div class="cfield">
+              <label class="cfield__label mono" for="c-when">Target timeline</label>
+              <input
+                class="cfield__input"
+                id="c-when"
+                type="text"
+                name="when"
+                placeholder="e.g. Next month, Flexible"
+              />
+            </div>
+          </div>
+
+          <label class="hp">
+            Website<input type="text" name="website" tabindex="-1" autocomplete="off" />
+          </label>
+
+          <div class="cfield cfield--full">
+            <label class="cfield__label mono" for="message">Project details (optional)</label>
+            <textarea
+              class="cfield__textarea"
+              id="message"
+              name="message"
+              rows="4"
+              placeholder="Goals, rough scope, links, or anything helpful to get started…"
+            ></textarea>
+          </div>
+
+          <div class="cform__foot">
+            <button class="cform__submit" type="submit">
+              <span>Prepare email draft</span>
+              <i aria-hidden="true">↗</i>
+            </button>
+            <p class="cform__note">
+              Prepares a pre-filled email draft on your device — no data is stored on this server.
+              Or write directly to
+              <a href="mailto:firnaswahid@gmail.com">firnaswahid@gmail.com</a>. See the
+              <a href="/privacy">Privacy Policy</a>.
+            </p>
+          </div>
+
+          <p class="form__status mono" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

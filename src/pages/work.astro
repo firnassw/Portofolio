@@ -1,0 +1,71 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { getSortedProjects } from "../lib/content";
+
+const projects = await getSortedProjects();
+
+const yearMap = new Map<number, number>();
+for (const p of projects) {
+  yearMap.set(p.data.year, (yearMap.get(p.data.year) || 0) + 1);
+}
+const yearCounts = [...yearMap.entries()].sort((a, b) => b[0] - a[0]);
+---
+
+<BaseLayout
+  activePath="/work"
+  title="Work – Wahid Firnas"
+  description="Selected web development, UI/UX design, and systems projects built by Wahid Firnas. Filter by year and explore full case studies."
+  withOutro={true}
+>
+  <div class="work-flow" data-ribbon-scope="">
+    <svg
+      class="ribbon work-flow__ribbon"
+      data-ribbon-follow=""
+      viewBox="0 0 1440 2700"
+      preserveAspectRatio="none"
+      fill="none"
+      aria-hidden="true"
+    >
+      <path
+        d="M1540 40C1180 80 1020 260 1040 440C1060 600 720 660 360 700C60 735 20 860 180 1020C380 1180 920 1240 1140 1380C1360 1560 1320 1760 1020 1900C700 2050 320 2120 440 2320C580 2540 1120 2560 1540 2660"
+      ></path>
+    </svg>
+    <section class="page-hero work-hero">
+      <p class="eyebrow mono">All projects</p>
+      <h1>Work.</h1>
+      <p class="lede">
+        Selected websites, web applications, and UI/UX explorations I’ve designed and built. Filter
+        by year or open any project for the full case study.
+      </p>
+    </section>
+    <section class="work-catalog">
+      <div class="filters">
+        <button class="on" type="button" data-y="all">
+          All <sup>{projects.length}</sup>
+        </button>
+        {
+          yearCounts.map(([year, count]) => (
+            <button type="button" data-y={String(year)}>
+              {year} <sup>{count}</sup>
+            </button>
+          ))
+        }
+      </div>
+      <div class="grid">
+        {
+          projects.map((p) => (
+            <a class="card" data-y={String(p.data.year)} href={`/project/${p.id}`}>
+              <div class="card__img" style="background:var(--paper-2)">
+                <img src={p.data.image} alt={p.data.title} loading="lazy" decoding="async" />
+              </div>
+              <div class="card__row">
+                <h2 class="card__t">{p.data.title}</h2>
+                <span class="card__year mono">{p.data.year}</span>
+              </div>
+            </a>
+          ))
+        }
+      </div>
+    </section>
+  </div>
+</BaseLayout>

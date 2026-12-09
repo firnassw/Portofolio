@@ -1,0 +1,137 @@
+---
+import Footer from "../components/Footer.astro";
+import Header from "../components/Header.astro";
+import NavDrawer from "../components/NavDrawer.astro";
+import Outro from "../components/Outro.astro";
+import "../styles/global.css";
+
+export interface Props {
+  activePath?: string;
+  title?: string;
+  description?: string;
+  canonical?: string;
+  ogImage?: string;
+  bodyClass?: string;
+  withOutro?: boolean;
+  withLoader?: boolean;
+}
+
+const {
+  activePath = "/",
+  title = "Wahid Firnas – Portfolio",
+  description = "Wahid Firnas: Information Systems student exploring UI/UX, Web Development, and Business Analysis.",
+  canonical,
+  ogImage,
+  bodyClass = "",
+  withOutro = true,
+  withLoader = false,
+} = Astro.props;
+
+const siteBase = (Astro.site?.toString() || "https://wahid-firnas.my.id").replace(/\/$/, "");
+const rawPath = Astro.url.pathname === "/" ? "/" : Astro.url.pathname.replace(/\/$/, "");
+const canonicalUrl = canonical || `${siteBase}${rawPath}`;
+const ogImageUrl = ogImage
+  ? ogImage.startsWith("http")
+    ? ogImage
+    : `${siteBase}${ogImage.startsWith("/") ? "" : "/"}${ogImage}`
+  : `${siteBase}/icon-512.png`;
+
+const navItems: [string, string][] = [
+  ["/", "Home"],
+  ["/work", "Work"],
+  ["/about", "About"],
+  ["/contact", "Contact"],
+];
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": `${siteBase}#person`,
+      name: "Wahid Firnas",
+      url: siteBase,
+      jobTitle: "Information Systems Student",
+      description:
+        "Information Systems student in Yogyakarta building thoughtful interfaces, modern web applications, and data-informed digital products.",
+      sameAs: [
+        "https://www.linkedin.com/in/wahid-firnas/",
+        "https://github.com/firnassw",
+        "https://www.instagram.com/firnassw/",
+      ],
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${siteBase}#website`,
+      url: siteBase,
+      name: "Wahid Firnas – Portfolio",
+      description:
+        "Portfolio of Wahid Firnas, an Information Systems student in Yogyakarta building thoughtful interfaces, modern web applications, and data-informed digital products.",
+      inLanguage: "en",
+      author: { "@id": `${siteBase}#person` },
+    },
+  ],
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+    <link rel="canonical" href={canonicalUrl} />
+    <meta property="og:site_name" content="Wahid Firnas" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    <link rel="preload" href="/assets/bricolage.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/jbmono.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#00684a" />
+    <script is:inline src="/assets/theme.js"></script>
+  </head>
+  <body class={bodyClass}>
+    {
+      withLoader && (
+        <>
+          <div class="loader" aria-hidden="true">
+            <div class="loader__mark">
+              <p class="loader__word loader__word--base">wahid firnas</p>
+              <p class="loader__word loader__word--fill">wahid firnas</p>
+            </div>
+            <p class="loader__count mono">
+              <span>0</span>%
+            </p>
+          </div>
+          <script is:inline src="/assets/loader.js" />
+        </>
+      )
+    }
+    <a class="skip" href="#main">Skip to content</a>
+
+    <Header />
+    <NavDrawer navItems={navItems} activePath={activePath} />
+
+    <main id="main">
+      <slot />
+      {withOutro && <Outro />}
+    </main>
+
+    <Footer navItems={navItems} />
+
+    <div class="ghosts" aria-hidden="true"></div>
+    <script src="../scripts/main.ts"></script>
+  </body>
+</html>

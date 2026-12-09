@@ -1,0 +1,13 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #faf5ec;
+  --color-ink: #1d2b25;
+  --color-brand: #00684a;
+  --color-hot: #ff9ec4;
+  --color-moss: #8f7a55;
+  --font-sans: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@import "./portfolio.css";

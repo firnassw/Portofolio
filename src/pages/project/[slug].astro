@@ -1,0 +1,170 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getSortedProjects, toFrontendProject, type ProjectEntry } from "../../lib/content";
+
+export async function getStaticPaths() {
+  const projects = await getSortedProjects();
+  const projectsJson = JSON.stringify(projects.map(toFrontendProject)).replace(/<\//g, "<\\/");
+
+  return projects.map((project, idx) => {
+    const nextIdx = (idx + 1) % projects.length;
+    return {
+      params: { slug: project.id },
+      props: {
+        project,
+        projectIndex: idx + 1,
+        nextProject: projects[nextIdx],
+        nextIndex: nextIdx + 1,
+        totalProjects: projects.length,
+        projectsJson,
+      },
+    };
+  });
+}
+
+interface Props {
+  project: ProjectEntry;
+  projectIndex: number;
+  nextProject: ProjectEntry;
+  nextIndex: number;
+  totalProjects: number;
+  projectsJson: string;
+}
+
+const { project, projectIndex, nextProject, nextIndex, totalProjects, projectsJson } = Astro.props;
+const p = project.data;
+const heroSrc = p.hero || p.image;
+const rawIntro = (p.intro || "").replace(/\s+/g, " ").trim();
+const projectDesc = rawIntro
+  ? rawIntro.length > 155
+    ? `${rawIntro.slice(0, 152)}...`
+    : rawIntro
+  : `${p.title} — project case study by Wahid Firnas.`;
+const gallerySlides = (p.gallery || []).filter((src) => src !== heroSrc);
+
+let visitHost = "";
+if (p.url) {
+  try {
+    visitHost = new URL(p.url).host.replace(/^www\./i, "");
+  } catch {
+    visitHost = p.url;
+  }
+}
+
+const pad2 = (n: number) => String(n).padStart(2, "0");
+---
+
+<BaseLayout
+  activePath="/work"
+  title={`${p.title} – Wahid Firnas`}
+  description={projectDesc}
+  ogImage={heroSrc}
+  bodyClass="page-project"
+  withOutro={true}
+>
+  <section class="case-head" id="top" data-slug={project.id}>
+    <svg class="ribbon" viewBox="0 0 1440 900" preserveAspectRatio="none" fill="none" aria-hidden="true">
+      <path d="M1540 120C1320 90 1150 230 1210 420C1270 610 1430 640 1540 760"></path>
+    </svg>
+    <div class="case-head__top mono">
+      <a class="case-head__back" href="/work">← All projects</a>
+      <span class="case-head__index">{pad2(projectIndex)} / {pad2(totalProjects)}</span>
+    </div>
+    <h1 class="case-head__title">{p.title}</h1>
+    <dl class="case-head__meta mono">
+      <div><dt>Year</dt><dd>{p.year}</dd></div>
+      {p.services.length > 0 && <div><dt>Services</dt><dd>{p.services.join(", ")}</dd></div>}
+      {p.tools.length > 0 && <div><dt>Tools</dt><dd>{p.tools.join(", ")}</dd></div>}
+      {
+        p.url && (
+          <div>
+            <dt>Live</dt>
+            <dd>
+              <a href={p.url} target="_blank" rel="noopener">
+                Visit website ↗
+              </a>
+            </dd>
+          </div>
+        )
+      }
+    </dl>
+  </section>
+
+  <section class="shot">
+    <figure class="shot__frame">
+      <img class="shot__img" src={heroSrc} alt={`Screenshot of ${p.title}`} decoding="async" />
+    </figure>
+  </section>
+
+  <section class="case-intro">
+    <p class="eyebrow mono">The project</p>
+    <p class="case-intro__text">{p.intro || `${p.title} — designed and built by Wahid Firnas.`}</p>
+  </section>
+
+  <section class="case-story" hidden={p.story.length === 0}>
+    <p class="eyebrow mono">The story</p>
+    <ol class="case-story__steps">
+      {
+        p.story.map((step, i) => (
+          <li class="case-story__step">
+            <span class="case-story__num mono">{pad2(i + 1)}</span>
+            <h2 class="case-story__title">{step.title}</h2>
+            <p class="case-story__text">{step.text}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <section class="views" hidden={p.maintained || gallerySlides.length === 0}>
+    <div class="views__pin">
+      <header class="views__head">
+        <p class="eyebrow mono">Closer look</p>
+        <p class="views__count mono">
+          <b>01</b> / <span>{pad2(Math.max(1, gallerySlides.length))}</span>
+        </p>
+      </header>
+      <div class="views__track">
+        {
+          gallerySlides.map((src, i) => (
+            <figure class="view">
+              <img src={src} alt={`View ${i + 1} of ${p.title}`} decoding="async" />
+            </figure>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="visit" hidden={!p.url}>
+    <svg class="ribbon" viewBox="0 0 1440 900" preserveAspectRatio="none" fill="none" aria-hidden="true">
+      <path d="M-100 820C260 900 560 640 820 700C1080 760 1200 560 1540 620"></path>
+    </svg>
+    <a class="visit__link" href={p.url || undefined} target="_blank" rel="noopener">
+      <p class="eyebrow mono">See it live</p>
+      <p class="visit__title">Visit website <span aria-hidden="true">↗</span></p>
+      <p class="visit__host mono">{visitHost}</p>
+    </a>
+  </section>
+
+  <section class="next">
+    <a class="next__link" href={`/project/${nextProject.id}`}>
+      <p class="next__label mono">
+        Next project <span class="next__index">{pad2(nextIndex)} / {pad2(totalProjects)}</span>
+      </p>
+      <p class="next__title">
+        <span class="next__name">{nextProject.data.title}</span> <i aria-hidden="true">→</i>
+      </p>
+      <figure class="next__shot" aria-hidden="true">
+        <img
+          src={nextProject.data.image}
+          alt={nextProject.data.title}
+          decoding="async"
+          loading="lazy"
+        />
+      </figure>
+    </a>
+  </section>
+
+  <script is:inline id="projects-data" type="application/json" set:html={projectsJson} />
+</BaseLayout>

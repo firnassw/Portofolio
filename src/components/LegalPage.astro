@@ -1,0 +1,24 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+export interface Props {
+  activePath: string;
+  heading: string;
+  description: string;
+}
+
+const { activePath, heading, description } = Astro.props;
+---
+
+<BaseLayout
+  activePath={activePath}
+  title={`${heading} – Wahid Firnas`}
+  description={description}
+  withOutro={true}
+>
+  <section class="page-hero">
+    <p class="eyebrow mono">Legal</p>
+    <h1 style="font-size:clamp(56px,9vw,130px)">{heading}.</h1>
+    <p class="lede">{description}</p>
+  </section>
+</BaseLayout>

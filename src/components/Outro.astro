@@ -1,0 +1,51 @@
+---
+const repeatItems = Array.from({ length: 6 });
+---
+
+<section class="outro" id="outro">
+  <svg
+    class="ribbon"
+    viewBox="0 0 1440 900"
+    preserveAspectRatio="none"
+    fill="none"
+    aria-hidden="true"
+    data-stay=""
+  >
+    <path
+      d="M -80 810 C 310 864 540 657 540 450 C 540 350.6 620.6 270 720 270 C 819.4 270 900 350.6 900 450 C 900 549.4 819.4 630 720 630 C 620.6 630 540 549.4 540 450 C 540 350.6 620.6 270 720 270 C 981 270 1123 144 1520 72"
+    ></path>
+  </svg>
+  <h2 class="outro__marquee">
+    <span class="outro__track">
+      {
+        repeatItems.map(() => (
+          <>
+            <span>Let's talk</span>
+            <i aria-hidden="true">✦</i>
+          </>
+        ))
+      }
+    </span>
+  </h2>
+  <a class="outro__button" href="/contact">
+    <span class="outro__frame" aria-hidden="true">
+      <span class="outro__tag mono">
+        <svg viewBox="0 0 12 12" aria-hidden="true">
+          <path d="M6 1L11 6L6 11L1 6Z"></path>
+        </svg>CTA
+      </span>
+      <i data-handle="nw"></i><i data-handle="ne"></i><i data-handle="sw"></i><i data-handle="se"></i>
+      <span class="outro__size mono">194 × 194</span>
+    </span>
+    <span class="outro__circle">
+      <span class="outro__wipe" aria-hidden="true"></span>
+      <span class="outro__content">
+        <span class="outro__label">Start a<br />project</span>
+        <span class="outro__arrow" aria-hidden="true">
+          <span class="outro__arrow-a">↗</span>
+          <span class="outro__arrow-b">↗</span>
+        </span>
+      </span>
+    </span>
+  </a>
+</section>
