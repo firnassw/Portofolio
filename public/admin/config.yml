@@ -22,7 +22,7 @@ collections:
     create: true
     slug: "{{slug}}"
     identifier_field: "title"
-    summary: "{{title}} ({{fields.year}})"
+    summary: "{{title}}"
     thumbnail: "image"
     fields:
       - { label: "Title", name: "title", widget: "string", required: true }
@@ -61,7 +61,7 @@ collections:
     create: true
     slug: "{{slug}}"
     identifier_field: "title"
-    summary: "{{title}} — {{issuer}} ({{fields.year}})"
+    summary: "{{title}} — {{issuer}}"
     thumbnail: "image"
     fields:
       - { label: "Title", name: "title", widget: "string", required: true }
