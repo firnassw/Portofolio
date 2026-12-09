@@ -7,8 +7,8 @@ backend:
 
 local_backend: true
 
-media_folder: "public/storage/uploads"
-public_folder: "/storage/uploads"
+media_folder: "public/storage"
+public_folder: "/storage"
 
 site_url: "https://wahid-firnas.my.id"
 display_url: "https://wahid-firnas.my.id"

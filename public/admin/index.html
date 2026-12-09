@@ -8,6 +8,79 @@
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link href="/admin/config.yml" type="application/yaml" rel="cms-config-url" />
+    <style>
+      @font-face {
+        font-family: "Bricolage Grotesque";
+        src: url(/assets/bricolage.woff2) format("woff2");
+        font-weight: 200 800;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "JetBrains Mono";
+        src: url(/assets/jbmono.woff2) format("woff2");
+        font-weight: 100 800;
+        font-display: swap;
+      }
+
+      html:root,
+      html:root[data-theme="light"] {
+        --sui-base-hue: 160;
+        --sui-font-family-default: "Bricolage Grotesque", -apple-system, BlinkMacSystemFont, sans-serif;
+        --sui-heading-font-family: "Bricolage Grotesque", -apple-system, BlinkMacSystemFont, sans-serif;
+        --sui-heading-font-weight: 700;
+        --sui-font-family-monospace: "JetBrains Mono", ui-monospace, Menlo, monospace;
+        --sui-button-small-border-radius: 8px;
+        --sui-button-medium-border-radius: 10px;
+        --sui-button-large-border-radius: 12px;
+        --sui-control-small-border-radius: 8px;
+        --sui-control-medium-border-radius: 10px;
+        --sui-control-large-border-radius: 12px;
+
+        --sui-content-background-color: #faf5ec;
+        --sui-primary-background-color: #f4ede0;
+        --sui-secondary-background-color: #ebe3d3;
+        --sui-tertiary-background-color: #e2d8c5;
+        --sui-highlight-foreground-color: #131d19;
+        --sui-primary-foreground-color: #1d2b25;
+        --sui-secondary-foreground-color: #56635c;
+        --sui-primary-border-color: #cfc6b4;
+        --sui-secondary-border-color: #dfd7c7;
+
+        --sui-primary-accent-color: #00684a;
+        --sui-primary-accent-color-light: #007d59;
+        --sui-primary-accent-color-dark: #00523a;
+        --sui-primary-accent-color-text: #00684a;
+        --sui-primary-accent-color-inverted: #faf5ec;
+        --sui-primary-accent-color-translucent: rgba(0, 104, 74, 0.22);
+        --sui-primary-accent-color-translucent-light: rgba(0, 104, 74, 0.12);
+        --sui-button-primary-background-color: #00684a;
+        --sui-button-primary-background-color-focus: #007d59;
+        --sui-button-primary-background-color-active: #00523a;
+      }
+
+      html:root[data-theme="dark"] {
+        --sui-content-background-color: #0d1512;
+        --sui-primary-background-color: #131d19;
+        --sui-secondary-background-color: #192620;
+        --sui-tertiary-background-color: #1f3028;
+        --sui-highlight-foreground-color: #faf5ec;
+        --sui-primary-foreground-color: #e2e8e3;
+        --sui-secondary-foreground-color: #9ba8a0;
+        --sui-primary-border-color: #354a40;
+        --sui-secondary-border-color: #25352e;
+
+        --sui-primary-accent-color: #00684a;
+        --sui-primary-accent-color-light: #0a825e;
+        --sui-primary-accent-color-dark: #00523a;
+        --sui-primary-accent-color-text: #34c797;
+        --sui-primary-accent-color-inverted: #faf5ec;
+        --sui-primary-accent-color-translucent: rgba(52, 199, 151, 0.24);
+        --sui-primary-accent-color-translucent-light: rgba(52, 199, 151, 0.14);
+        --sui-button-primary-background-color: #00684a;
+        --sui-button-primary-background-color-focus: #0a825e;
+        --sui-button-primary-background-color-active: #00523a;
+      }
+    </style>
   </head>
   <body>
     <script src="https://unpkg.com/@sveltia/cms/dist/sveltia-cms.js"></script>
