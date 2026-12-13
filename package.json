@@ -7,8 +7,7 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "check": "astro check",
-    "cms": "decap-server"
+    "check": "astro check"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.1.0",
@@ -17,7 +16,6 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.4",
-    "decap-server": "^3.0.0",
     "typescript": "^5.8.0"
   }
 }
