@@ -13,7 +13,7 @@
     <img src="https://img.shields.io/badge/Astro-5-ff9ec4?style=flat-square&logo=astro&logoColor=1d2b25" alt="Astro 5">
     <img src="https://img.shields.io/badge/TypeScript-5-1d2b25?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript 5">
     <img src="https://img.shields.io/badge/Tailwind_CSS-4-00684a?style=flat-square&logo=tailwindcss&logoColor=white" alt="Tailwind CSS 4">
-    <img src="https://img.shields.io/badge/CMS-Decap_CMS-8f7a55?style=flat-square" alt="Decap CMS">
+    <img src="https://img.shields.io/badge/CMS-Custom_Studio-8f7a55?style=flat-square" alt="Custom CMS">
     <img src="https://img.shields.io/badge/Hosting-Netlify-00684a?style=flat-square&logo=netlify&logoColor=white" alt="Netlify">
   </p>
 
@@ -28,11 +28,11 @@
 
 ## Architecture
 
-Projects and certificates are stored as typed Markdown collections (`src/content/projects` and `src/content/certificates`) validated by Zod schemas in `src/content.config.ts`. Astro builds every route into pure static HTML, CSS, and minified TypeScript/WebGL2 bundles inside `dist/` automatically whenever changes are pushed to `master` — or published directly from the hosted `/admin` Decap CMS UI.
+Projects and certificates are stored as typed Markdown collections (`src/content/projects` and `src/content/certificates`) validated by Zod schemas in `src/content.config.ts`. Astro builds every route into pure static HTML, CSS, and minified TypeScript/WebGL2 bundles inside `dist/` automatically whenever changes are pushed to `master` — or published directly from the custom `/admin` Studio CMS.
 
 ```mermaid
 flowchart LR
-  A["Decap CMS (/admin) or VS Code"] --> B["src/content/ (Markdown + YAML)"]
+  A["Studio CMS (/admin) or VS Code"] --> B["src/content/ (Markdown + YAML)"]
   B --> C["GitHub (master)"]
   C --> D["Netlify Auto-Build (npm run build)"]
   D --> E["Live Static Site"]
@@ -45,7 +45,7 @@ flowchart LR
 | WebGL & Canvas | Ink/fluid pointer displacement in Hero (`HeroLiquid`), ambient particle portrait on `/about`, raymarched ASCII SDF hands (`FooterCodeHands`), and fluid shader typography (`FooterFluidField`). |
 | Motion & Theme | Damped inertial wheel scrolling, scroll-driven Figma-style typographic manifesto, animated SVG process path, draggable values deck, physics toolbox, and View Transitions API light/dark switching. |
 | Modular TypeScript | All interactive systems cleanly split into typed modules under `src/scripts/` and automatically minified by Vite/Astro. |
-| Online Git CMS | Hosted Decap CMS at `/admin` powered by Netlify Identity & Git Gateway — add/edit projects or upload media from any browser without running a local server. |
+| Online Git CMS | Custom Studio CMS at `/admin` — GitHub OAuth login, edits commit straight to this repo via the GitHub API. |
 | Static SEO & Security | Auto-generated `sitemap.xml` and `llms.txt`, JSON-LD (`Person` and `WebSite`), strict CSP headers, and 1-year immutable asset caching in `netlify.toml`. |
 
 ## Tech Stack
@@ -56,7 +56,7 @@ flowchart LR
 | Language | TypeScript 5 (Strict) |
 | Styling | Tailwind CSS v4 + CSS Custom Properties |
 | Graphics | WebGL2 Custom Shaders & Canvas 2D |
-| CMS | Decap CMS (`/admin`, Git Gateway + Local Backend) |
+| CMS | Custom Studio (`/admin`, GitHub OAuth + Contents API) |
 | Typography | Bricolage Grotesque, JetBrains Mono |
 | Deployment | Netlify CI/CD (`npm run build` -> `dist/`) |
 
@@ -86,7 +86,7 @@ For brand monogram rules and SVG/favicon variants, see [docs/brand/panduan-logo.
 │   ├── scripts/      # Modular TypeScript (WebGL shaders, scroll choreography, smooth scroll)
 │   └── styles/       # Tailwind v4 entry (global.css) + design system (portfolio.css)
 ├── public/
-│   ├── admin/        # Hosted Decap CMS (index.html + config.yml)
+│   ├── pages/admin.astro  # Custom Studio CMS
 │   ├── assets/       # Fonts, logos, portrait, synchronous theme.js & loader.js
 │   └── storage/      # Uploaded project and certificate media
 ├── docs/brand/       # WF monogram sources and brand guide
@@ -106,17 +106,16 @@ npm run dev
 Available scripts:
 
 - `npm run dev` — Start Astro dev server at `http://localhost:4321`
-- `npm run cms` — Start local Decap CMS proxy server so `http://localhost:4321/admin/` saves directly to `src/content/` without GitHub login
 - `npm run check` — Run `astro check` + TypeScript validation
 - `npm run build` — Build production static bundle to `dist/`
 - `npm run preview` — Preview built `dist/` bundle locally
 
 ## Online CMS (`/admin`)
 
-The `/admin` Decap CMS panel works online once connected on Netlify:
+Custom Studio CMS, built into this repo (`src/pages/admin.astro` + `src/scripts/admin/`). No third-party CMS script.
 
-1. In your Netlify site dashboard, open **Site configuration -> Identity** and click **Enable Identity**.
-2. Set **Registration preferences** to **Invite only**, then under **Services -> Git Gateway**, click **Enable Git Gateway**.
-3. Go to the **Identity** tab, invite your own email (`firnaswahid@gmail.com`), accept the invitation link, and log in at `https://wahid-firnas.my.id/admin/`.
+1. Open `https://wahid-firnas.my.id/admin` and log in with GitHub (OAuth via the Netlify functions in `netlify/functions/`, scope `public_repo`).
+2. Edit projects or certificates, upload images to `public/storage/`, then **Simpan & commit** — each save is a commit to `master` through the GitHub Contents API and Netlify redeploys automatically.
+3. Add `?demo=1` to preview the interface with local content, without login or writes.
 
 > **Note:** The previous Laravel + SQLite CMS version is preserved on the `backup/laravel-cms` Git branch.
