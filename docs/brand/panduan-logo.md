@@ -1,8 +1,8 @@
-# Logo Wahid — Panduan Singkat
+# Logo Wahid: Panduan Singkat
 
 ## 1. Logo
-- **Ide**: huruf W dan F (Wahid Firnas) dibuat besar sampai meluap melewati tepi ikon. W putih, F Ultra Pink sebagai aksen.
-- **Versi**: warna utama · hitam satu warna · putih satu warna (latar gelap) · persegi penuh (apple-touch-icon).
+- **Ide**: huruf W dan F (Wahid Firnas) dibuat besar sampai meluap melewati tepi ikon. Latar Pink (`#FF9EC4`), W Deep Ink (`#1D2B25`), dan F Emerald (`#00684A`) sebagai aksen.
+- **Versi**: warna utama · hitam satu warna · putih satu warna (latar gelap) · persegi penuh (`apple-touch-icon`).
 - **Berkas**: `logo-wahid.svg` (utama), `logo-wahid-black.svg`, `logo-wahid-white.svg`, `logo-wahid-square.svg`, `favicon.*`, `icon-192/512.png`, `apple-touch-icon.png`.
 
 ## 2. Ruang kosong
@@ -18,11 +18,11 @@ Sisakan jarak minimal **setengah lebar ikon (≈ lebar huruf W)** di semua sisi.
 ## 4. Warna (dari palet web portofolio)
 | Nama | HEX | RGB | Dipakai untuk |
 |---|---|---|---|
-| Soft Indigo | #1F72A5 | 31, 114, 165 | Ikon |
-| Putih | #FFFFFF | 255, 255, 255 | Huruf W |
-| Ultra Pink | #EB6EFF | 235, 110, 255 | Huruf F |
+| Hot Pink | #FF9EC4 | 255, 158, 196 | Latar ikon |
+| Deep Ink | #1D2B25 | 29, 43, 37 | Huruf W |
+| Emerald Brand | #00684A | 0, 104, 74 | Huruf F |
 
-Kontras: W putih di indigo **5,2 : 1** (baik). F pink di indigo **2,0 : 1** (rendah): cukup untuk aksen besar, tapi redup di ukuran kecil. Jika perlu lebih terbaca, ubah F menjadi putih di versi kecil.
+Kontras: W (`#1D2B25`) di atas Pink (`#FF9EC4`) **7,68 : 1** (baik). F (`#00684A`) di atas Pink (`#FF9EC4`) **3,55 : 1** (baik untuk elemen besar dan grafis UI).
 
 **Pasangan yang disarankan**: versi warna di latar putih atau terang · versi putih di latar gelap · versi hitam di latar putih.
 
