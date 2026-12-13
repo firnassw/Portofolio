@@ -25,7 +25,7 @@ export default async function handler(req) {
   const authorizeUrl = new URL("https://github.com/login/oauth/authorize");
   authorizeUrl.searchParams.set("client_id", clientId);
   authorizeUrl.searchParams.set("redirect_uri", `${origin}/api/callback`);
-  authorizeUrl.searchParams.set("scope", "repo,user");
+  authorizeUrl.searchParams.set("scope", "public_repo");
   authorizeUrl.searchParams.set("state", state);
 
   return new Response(null, {
