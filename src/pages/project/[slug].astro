@@ -55,7 +55,7 @@ const pad2 = (n: number) => String(n).padStart(2, "0");
 ---
 
 <BaseLayout
-  activePath="/work"
+  activePath="/work/"
   title={`${p.title} – Wahid Firnas`}
   description={projectDesc}
   ogImage={heroSrc}
@@ -67,7 +67,7 @@ const pad2 = (n: number) => String(n).padStart(2, "0");
       <path d="M1540 120C1320 90 1150 230 1210 420C1270 610 1430 640 1540 760"></path>
     </svg>
     <div class="case-head__top mono">
-      <a class="case-head__back" href="/work">← All projects</a>
+      <a class="case-head__back" href="/work/">← All projects</a>
       <span class="case-head__index">{pad2(projectIndex)} / {pad2(totalProjects)}</span>
     </div>
     <h1 class="case-head__title">{p.title}</h1>
@@ -148,7 +148,7 @@ const pad2 = (n: number) => String(n).padStart(2, "0");
   </section>
 
   <section class="next">
-    <a class="next__link" href={`/project/${nextProject.id}`}>
+    <a class="next__link" href={`/project/${nextProject.id}/`}>
       <p class="next__label mono">
         Next project <span class="next__index">{pad2(nextIndex)} / {pad2(totalProjects)}</span>
       </p>

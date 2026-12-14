@@ -264,7 +264,7 @@ const publicExists = (relPath: string): boolean => featuredFiles.has(`/public${r
                     <h3 class="feat-item__title">{p.data.title}</h3>
                     <div class="feat-item__details">
                       {p.data.intro && <p class="feat-item__desc">{p.data.intro}</p>}
-                      <a class="feat-item__cta" href={`/project/${p.id}`}>
+                      <a class="feat-item__cta" href={`/project/${p.id}/`}>
                         View {p.data.title}
                       </a>
                     </div>
@@ -305,7 +305,7 @@ const publicExists = (relPath: string): boolean => featuredFiles.has(`/public${r
       {
         latestProjects.map((p) => (
           <li class="work__row" data-image={p.data.image}>
-            <a class="work__link" href={`/project/${p.id}`}>
+            <a class="work__link" href={`/project/${p.id}/`}>
               <span class="work__title">{p.data.title}</span>
               <span class="work__tools mono">
                 {p.data.tools.map((tool) => (
@@ -318,7 +318,7 @@ const publicExists = (relPath: string): boolean => featuredFiles.has(`/public${r
         ))
       }
     </ol>
-    <a class="work__all mono" href="/work">View all projects →</a>
+    <a class="work__all mono" href="/work/">View all projects →</a>
     <svg class="ribbon work__ribbon" viewBox="0 0 1440 190" preserveAspectRatio="none" fill="none" aria-hidden="true">
       <path d="M-100 132C250 112 520 162 820 142C1100 122 1250 62 1540 40"></path>
     </svg>

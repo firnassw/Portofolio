@@ -7,16 +7,16 @@ export const GET: APIRoute = async ({ site }) => {
 
   const staticRoutes = [
     { loc: `${baseUrl}/`, changefreq: "weekly", priority: "1.0" },
-    { loc: `${baseUrl}/work`, changefreq: "weekly", priority: "0.9" },
-    { loc: `${baseUrl}/about`, changefreq: "monthly", priority: "0.8" },
-    { loc: `${baseUrl}/contact`, changefreq: "monthly", priority: "0.7" },
-    { loc: `${baseUrl}/imprint`, changefreq: "yearly", priority: "0.3" },
-    { loc: `${baseUrl}/privacy`, changefreq: "yearly", priority: "0.3" },
-    { loc: `${baseUrl}/terms`, changefreq: "yearly", priority: "0.3" },
+    { loc: `${baseUrl}/work/`, changefreq: "weekly", priority: "0.9" },
+    { loc: `${baseUrl}/about/`, changefreq: "monthly", priority: "0.8" },
+    { loc: `${baseUrl}/contact/`, changefreq: "monthly", priority: "0.7" },
+    { loc: `${baseUrl}/imprint/`, changefreq: "yearly", priority: "0.3" },
+    { loc: `${baseUrl}/privacy/`, changefreq: "yearly", priority: "0.3" },
+    { loc: `${baseUrl}/terms/`, changefreq: "yearly", priority: "0.3" },
   ];
 
   const projectRoutes = projects.map((p) => ({
-    loc: `${baseUrl}/project/${p.id}`,
+    loc: `${baseUrl}/project/${p.id}/`,
     changefreq: "monthly",
     priority: "0.8",
   }));
