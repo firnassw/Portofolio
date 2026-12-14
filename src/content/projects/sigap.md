@@ -6,7 +6,7 @@ maintained: false
 sort_order: 1
 published_order: 1
 tools:
-  - "typecript"
+  - "TypeScript"
   - "tailwind css"
   - "react"
   - "leaflet"

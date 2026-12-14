@@ -1,5 +1,5 @@
 ---
-title: "Introduce to Software Engneering"
+title: "Introduce to Software Engineering"
 issuer: "RevoU"
 year: 2026
 image: "/storage/certificates/introduce-to-software-engneering-1796035447-sPlQ.webp"

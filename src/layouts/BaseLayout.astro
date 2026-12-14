@@ -28,7 +28,7 @@ const {
 } = Astro.props;
 
 const siteBase = (Astro.site?.toString() || "https://wahid-firnas.my.id").replace(/\/$/, "");
-const rawPath = Astro.url.pathname === "/" ? "/" : Astro.url.pathname.replace(/\/$/, "");
+const rawPath = Astro.url.pathname.endsWith("/") ? Astro.url.pathname : `${Astro.url.pathname}/`;
 const canonicalUrl = canonical || `${siteBase}${rawPath}`;
 const ogImageUrl = ogImage
   ? ogImage.startsWith("http")
@@ -38,9 +38,9 @@ const ogImageUrl = ogImage
 
 const navItems: [string, string][] = [
   ["/", "Home"],
-  ["/work", "Work"],
-  ["/about", "About"],
-  ["/contact", "Contact"],
+  ["/work/", "Work"],
+  ["/about/", "About"],
+  ["/contact/", "Contact"],
 ];
 
 const jsonLd = {

@@ -73,7 +73,48 @@ const BG_PRESETS = [
 const $ = <T extends HTMLElement>(sel: string) => document.querySelector<T>(sel)!;
 const demo = new URLSearchParams(location.search).has("demo");
 
-let token = sessionStorage.getItem("cms_token") ?? "";
+// Token disimpan dengan expiry absolut 2 jam + idle timeout 30 menit.
+// Sisa risiko: token di sessionStorage tetap bisa dibaca skrip same-origin
+// bila ada XSS; mitigasi utama CSP admin script-src 'self' + scope public_repo.
+const TOKEN_TTL_MS = 2 * 60 * 60 * 1000;
+const TOKEN_IDLE_MS = 30 * 60 * 1000;
+function loadToken(): string {
+  try {
+    const raw = sessionStorage.getItem("cms_token");
+    if (!raw) return "";
+    const parsed = JSON.parse(raw) as { t?: string; exp?: number };
+    if (!parsed.t || !parsed.exp || Date.now() > parsed.exp) {
+      sessionStorage.removeItem("cms_token");
+      return "";
+    }
+    return parsed.t;
+  } catch {
+    sessionStorage.removeItem("cms_token");
+    return "";
+  }
+}
+function saveToken(value: string) {
+  sessionStorage.setItem(
+    "cms_token",
+    JSON.stringify({ t: value, exp: Date.now() + TOKEN_TTL_MS })
+  );
+}
+let idleTimer: number | null = null;
+function armIdleLogout() {
+  if (idleTimer) window.clearTimeout(idleTimer);
+  idleTimer = window.setTimeout(() => {
+    if (!token) return;
+    if (dirty) { armIdleLogout(); return; }
+    token = "";
+    sessionStorage.removeItem("cms_token");
+    location.reload();
+  }, TOKEN_IDLE_MS);
+}
+for (const ev of ["pointerdown", "keydown"] as const) {
+  window.addEventListener(ev, () => { if (token) armIdleLogout(); }, { passive: true });
+}
+let token = loadToken();
+if (token) armIdleLogout();
 let collection: CollectionName = "projects";
 let entries: Entry[] = [];
 let current: Entry | null = null;
@@ -251,9 +292,16 @@ function confirmAction(opts: {
 }
 
 // ---------- Demo Seed ----------
-const __DEMO_SEED__ = (
-  window as unknown as { __DEMO_SEED__?: Record<string, Array<{ slug: string; source: string }>> }
-).__DEMO_SEED__;
+const __DEMO_SEED__ = (() => {
+  try {
+    return JSON.parse(document.getElementById("demo-seed")?.textContent ?? "{}") as Record<
+      string,
+      Array<{ slug: string; source: string }>
+    >;
+  } catch {
+    return {};
+  }
+})();
 
 function demoEntries(name: CollectionName): Entry[] {
   const seed = typeof __DEMO_SEED__ !== "undefined" ? __DEMO_SEED__[name] ?? [] : [];
@@ -287,7 +335,8 @@ function login() {
       const payload = JSON.parse(rest.slice(sep + 1)) as { token?: string; error?: string };
       if (status === "success" && payload.token) {
         token = payload.token;
-        sessionStorage.setItem("cms_token", token);
+        saveToken(token);
+        armIdleLogout();
         void boot();
       } else {
         setLoginStatus(`Login gagal: ${payload.error ?? "kesalahan tidak diketahui"}`, "err");
@@ -761,7 +810,7 @@ function mediaCard(
         <label class="upload-label">
           ${SVG.upload}
           <span>Unggah</span>
-          <input type="file" accept="image/*" data-upload="${esc(name)}" hidden>
+          <input type="file" accept="image/png,image/jpeg,image/webp,image/gif,image/avif" data-upload="${esc(name)}" hidden>
         </label>
       </div>
       ${opts.hint ? `<span class="field-hint">${opts.hint}</span>` : ""}
@@ -1016,7 +1065,7 @@ function renderForm(entry: Entry) {
             <label class="upload-label">
               ${SVG.upload}
               <span>Unggah ke galeri</span>
-              <input type="file" accept="image/*" multiple id="gallery-upload-input" hidden>
+              <input type="file" accept="image/png,image/jpeg,image/webp,image/gif,image/avif" multiple id="gallery-upload-input" hidden>
             </label>
           </div>
 
@@ -1621,13 +1670,26 @@ function updateSaveState() {
 }
 
 // ---------- Upload ----------
+const UPLOAD_TYPES: Record<string, string> = {
+  "image/png": "png",
+  "image/jpeg": "jpg",
+  "image/webp": "webp",
+  "image/gif": "gif",
+  "image/avif": "avif",
+};
+const MAX_UPLOAD_BYTES = 5 * 1024 * 1024;
+
 async function uploadFileToRepo(file: File): Promise<string> {
+  const ext = UPLOAD_TYPES[file.type];
+  if (!ext) throw new Error("Format gambar tidak didukung. Pakai PNG, JPG, WebP, GIF, atau AVIF.");
+  if (file.size > MAX_UPLOAD_BYTES) throw new Error("Gambar terlalu besar. Maksimal 5 MB.");
   const buf = new Uint8Array(await file.arrayBuffer());
   let binary = "";
   buf.forEach((b) => {
     binary += String.fromCharCode(b);
   });
-  const safe = file.name.toLowerCase().replace(/[^a-z0-9.]+/g, "-");
+  const base = file.name.toLowerCase().replace(/\.[^.]*$/, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "image";
+  const safe = `${base}.${ext}`;
   const path = `public/storage/${collection}/${Date.now()}-${safe}`;
   await writeFile(token, path, btoa(binary), `cms: upload ${safe}`);
   return path.replace(/^public/, "");

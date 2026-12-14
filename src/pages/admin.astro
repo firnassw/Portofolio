@@ -269,9 +269,7 @@ const seed = {
       </button>
     </div>
 
-    <script define:vars={{ seed }}>
-      window.__DEMO_SEED__ = seed;
-    </script>
+    <script type="application/json" id="demo-seed" set:html={JSON.stringify(seed).replace(/</g, "\\u003c")} />
     <script>
       import "../scripts/admin/app.ts";
     </script>

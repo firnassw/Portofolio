@@ -4,7 +4,7 @@ import tailwindcss from "@tailwindcss/vite";
 export default defineConfig({
   site: "https://wahid-firnas.my.id",
   output: "static",
-  trailingSlash: "never",
+  trailingSlash: "always",
   build: {
     format: "directory",
   },
